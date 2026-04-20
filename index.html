@@ -1,0 +1,3870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聚栖 JuQi - AI商旅酒店直连平台</title>
+    <style>
+        :root {
+            --primary: #0086f6;
+            --green: #00b386;
+            --orange: #ff6913;
+            --red: #ff4444;
+            --purple: #9b59b6;
+            --gold: #ffc107;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-muted: #999;
+            --border: #e8e8e8;
+            --font-cn: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-num: 'DIN Alternate', 'Helvetica Neue', Arial;
+            --radius: 8px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-cn);
+            font-size: 14px;
+            color: var(--text-primary);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul, li {
+            list-style: none;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(0,134,246,0.06);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(0,134,246,0.1);
+            font-weight: 500;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-content {
+            padding: 20px 0;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: var(--font-num);
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-unit {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            gap: 6px;
+            font-family: var(--font-cn);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #006ed4;
+            border-color: #006ed4;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0,134,246,0.06);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+        }
+
+        .btn-danger:hover {
+            background: #e03030;
+            border-color: #e03030;
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-primary);
+            background: var(--card-bg);
+            transition: border-color 0.2s;
+            font-family: var(--font-cn);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,134,246,0.1);
+        }
+
+        select.input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+
+        textarea.input {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table thead {
+            background: var(--bg);
+        }
+
+        .data-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .data-table tr:hover {
+            background: rgba(0,134,246,0.02);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .role-employee {
+            background: rgba(0,134,246,0.1);
+            color: var(--primary);
+        }
+
+        .role-admin {
+            background: rgba(155,89,182,0.1);
+            color: var(--purple);
+        }
+
+        .role-hotel {
+            background: rgba(0,179,134,0.1);
+            color: var(--green);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .star-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .flash-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--orange), var(--red));
+            color: #fff;
+            animation: pulse 1.5s infinite;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            height: 160px;
+            padding: 16px 0;
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar {
+            width: 32px;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s ease;
+            min-height: 4px;
+        }
+
+        .bar-value {
+            font-size: 11px;
+            font-family: var(--font-num);
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .bar-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            white-space: nowrap;
+        }
+
+        .progress-wrap {
+            width: 100%;
+            background: var(--bg);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            font-family: var(--font-num);
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            margin-bottom: -1px;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            font-weight: 500;
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .trend-up {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .trend-down {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .trend-flat {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #fff;
+            background: var(--text-primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            transition: bottom 0.3s ease;
+            z-index: 9999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            bottom: 40px;
+        }
+
+        .toast.toast-success {
+            background: var(--green);
+        }
+
+        .toast.toast-error {
+            background: var(--red);
+        }
+
+        .toast.toast-warning {
+            background: var(--orange);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            margin-bottom: 16px;
+            border: 1px solid;
+        }
+
+        .alert-success {
+            background: rgba(0,179,134,0.08);
+            border-color: rgba(0,179,134,0.2);
+            color: var(--green);
+        }
+
+        .alert-warning {
+            background: rgba(255,105,19,0.08);
+            border-color: rgba(255,105,19,0.2);
+            color: var(--orange);
+        }
+
+        .alert-info {
+            background: rgba(0,134,246,0.08);
+            border-color: rgba(0,134,246,0.2);
+            color: var(--primary);
+        }
+
+        .alert-danger {
+            background: rgba(255,68,68,0.08);
+            border-color: rgba(255,68,68,0.2);
+            color: var(--red);
+        }
+
+        .hotel-card {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .hotel-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            transform: translateY(-1px);
+        }
+
+        .hotel-image {
+            width: 160px;
+            height: 120px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .hotel-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hotel-price {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            min-width: 100px;
+        }
+
+        .hotel-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 1024px) {
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-cards {
+                grid-template-columns: 1fr;
+            }
+            .header-inner {
+                padding: 0 16px;
+            }
+            .header-nav {
+                display: none;
+            }
+            .page-container {
+                padding: 16px;
+            }
+            .hotel-card {
+                flex-direction: column;
+            }
+            .hotel-image {
+                width: 100%;
+                height: 140px;
+            }
+            .hotel-price {
+                align-items: flex-start;
+                text-align: left;
+            }
+            .bar-chart {
+                height: 120px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0086f6, #0052cc);
+            color: #fff;
+            text-align: center;
+            padding: 80px 24px 60px;
+        }
+        .hero h1 { font-size: 48px; font-weight: 700; margin-bottom: 8px; }
+        .hero h2 { font-size: 20px; font-weight: 400; opacity: 0.9; margin-bottom: 12px; }
+        .hero p { font-size: 16px; opacity: 0.8; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; }
+        .hero-btns .btn { padding: 12px 32px; font-size: 16px; border-radius: 8px; }
+        .btn-white { background: #fff; color: var(--primary); border-color: #fff; }
+        .btn-white:hover { background: #f0f0f0; }
+        .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            max-width: 900px;
+            margin: -30px auto 40px;
+            position: relative;
+            z-index: 10;
+        }
+        .stats-bar-item {
+            text-align: center;
+            padding: 24px 16px;
+            border-right: 1px solid var(--border);
+        }
+        .stats-bar-item:last-child { border-right: none; }
+        .stats-bar-item .num { font-size: 28px; font-weight: 700; font-family: var(--font-num); color: var(--primary); }
+        .stats-bar-item .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Engine Cards */
+        .engine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 0 auto 40px; padding: 0 24px; }
+        .engine-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .engine-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+        .engine-card .icon { font-size: 32px; margin-bottom: 12px; }
+        .engine-card h3 { font-size: 16px; margin-bottom: 6px; }
+        .engine-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 0; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 32px 24px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; }
+
+        /* Login/Register */
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 60px); padding: 24px; background: var(--bg); }
+        .auth-card { width: 100%; max-width: 420px; background: var(--card-bg); border-radius: var(--radius); padding: 40px 32px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .auth-card.wide { max-width: 520px; }
+        .auth-logo { text-align: center; margin-bottom: 32px; }
+        .auth-logo h2 { font-size: 24px; color: var(--primary); }
+        .auth-logo p { font-size: 13px; color: var(--text-muted); }
+        .divider { display: flex; align-items: center; margin: 20px 0; gap: 12px; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .divider span { font-size: 12px; color: var(--text-muted); }
+        .btn-success { background: var(--green); color: #fff; border-color: var(--green); }
+        .btn-success:hover { background: #009970; border-color: #009970; }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .search-bar .input { width: auto; flex: 1; min-width: 120px; }
+        .search-bar select.input { min-width: 100px; flex: 0; }
+
+        /* Sort Bar */
+        .sort-bar { display: flex; gap: 0; margin-bottom: 16px; }
+        .sort-item {
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .sort-item:hover { color: var(--primary); }
+        .sort-item.active { color: var(--primary); font-weight: 500; border-bottom-color: var(--primary); }
+
+        /* Room Type Row */
+        .room-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .room-row:last-child { border-bottom: none; }
+        .room-info { flex: 1; }
+        .room-info h4 { margin-bottom: 4px; }
+        .room-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 12px; }
+        .room-price { text-align: right; min-width: 160px; display: flex; align-items: center; gap: 16px; }
+        .price-original { text-decoration: line-through; color: var(--text-muted); font-size: 13px; }
+        .price-ai { font-size: 24px; font-weight: 700; color: var(--orange); font-family: var(--font-num); }
+        .price-ai-suffix { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+        .price-tooltip { font-size: 11px; color: var(--primary); background: rgba(0,134,246,0.06); padding: 4px 8px; border-radius: 4px; margin-top: 4px; }
+
+        /* Hotel Detail Hero */
+        .hotel-hero { height: 200px; display: flex; align-items: flex-end; padding: 24px; border-radius: var(--radius); margin-bottom: 20px; color: #fff; position: relative; }
+        .hotel-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: linear-gradient(transparent, rgba(0,0,0,0.5)); border-radius: 0 0 var(--radius) var(--radius); }
+        .hotel-hero-info { position: relative; z-index: 1; }
+        .hotel-hero-info h1 { font-size: 28px; margin-bottom: 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+
+        /* Facility Grid */
+        .facility-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .facility-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); padding: 8px 12px; background: var(--bg); border-radius: 6px; }
+
+        /* Review Card */
+        .review-card { padding: 16px 0; border-bottom: 1px solid var(--border); }
+        .review-card:last-child { border-bottom: none; }
+        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .review-user { font-weight: 500; }
+        .review-date { font-size: 12px; color: var(--text-muted); }
+        .review-rating { color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+        .review-text { font-size: 13px; color: var(--text-secondary); }
+
+        /* Compass Suggestion Box */
+        .suggestion-box { background: rgba(0,134,246,0.06); border-radius: 6px; padding: 12px 16px; font-size: 13px; color: var(--primary); margin-top: 8px; }
+        .suggestion-box::before { content: 'AI建议: '; font-weight: 600; }
+
+        /* Flex Layout Helpers */
+        .flex-row { display: flex; gap: 20px; }
+        .flex-row > .card { flex: 1; }
+        .flex-row > .card-wide { flex: 1.5; }
+
+        /* Detail Panel (collapsible) */
+        .detail-panel { display: none; padding: 16px 20px; background: var(--bg); border-radius: 6px; margin: 8px 0 16px; }
+        .detail-panel.show { display: block; }
+
+        /* Order Card */
+        .order-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+        .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .order-id { font-size: 12px; color: var(--text-muted); font-family: var(--font-num); }
+        .order-hotel { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .order-meta { font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; flex-wrap: wrap; }
+        .order-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+        /* Approval Card */
+        .approval-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+        }
+        .approval-actions { display: flex; gap: 12px; margin-top: 16px; }
+
+        /* Health Score */
+        .health-score {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 6px solid var(--green);
+            font-size: 36px;
+            font-weight: 700;
+            font-family: var(--font-num);
+            margin: 0 auto 24px;
+        }
+
+        /* Booking summary */
+        .booking-summary { background: var(--bg); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+        .booking-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+        .booking-row:last-child { border-bottom: none; }
+        .booking-total { font-size: 20px; font-weight: 700; color: var(--orange); }
+
+        #app {
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // ===================== MOCK DATA =====================
+
+        const HOTELS = [
+            {
+                id: 'h1',
+                name: '上海外滩华尔道夫酒店',
+                star: 5,
+                city: '上海',
+                district: '外滩/陆家嘴',
+                rating: 4.8,
+                gradient: 'linear-gradient(135deg, #667eea, #764ba2)',
+                tags: ['外滩景观', '行政酒廊', '米其林餐厅', '管家服务'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', 'SPA中心', '行政酒廊', '代客泊车', '礼宾服务', '洗衣服务'],
+                rooms: [
+                    { id: 'r1', name: '豪华大床房', originalPrice: 2800, basePrice: 1820, capacity: 2, bedType: '大床', size: '52㎡' },
+                    { id: 'r2', name: '外滩景观套房', originalPrice: 4500, basePrice: 2925, capacity: 2, bedType: '大床', size: '78㎡' },
+                    { id: 'r3', name: '行政双床房', originalPrice: 3200, basePrice: 2080, capacity: 2, bedType: '双床', size: '56㎡' }
+                ],
+                reviews: [
+                    { user: '张先生', rating: 5, comment: '外滩景观非常震撼，服务一流', date: '2024-03-15' },
+                    { user: '李女士', rating: 4.8, comment: '酒店设施完善，早餐品种丰富', date: '2024-03-10' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h2',
+                name: '上海浦东丽思卡尔顿酒店',
+                star: 5,
+                city: '上海',
+                district: '陆家嘴',
+                rating: 4.7,
+                gradient: 'linear-gradient(135deg, #f093fb, #f5576c)',
+                tags: ['高层景观', '丽思儿童', '顶层酒吧', '品牌SPA'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', 'SPA中心', '儿童俱乐部', '行政酒廊', '顶层酒吧', '代客泊车'],
+                rooms: [
+                    { id: 'r4', name: '豪华城景房', originalPrice: 2600, basePrice: 1690, capacity: 2, bedType: '大床', size: '50㎡' },
+                    { id: 'r5', name: '浦江套房', originalPrice: 4800, basePrice: 3120, capacity: 2, bedType: '大床', size: '85㎡' },
+                    { id: 'r6', name: '行政大床房', originalPrice: 3000, basePrice: 1950, capacity: 2, bedType: '大床', size: '55㎡' }
+                ],
+                reviews: [
+                    { user: '王总', rating: 4.7, comment: '商务出差首选，位置便利服务好', date: '2024-03-12' },
+                    { user: '赵女士', rating: 4.6, comment: '顶层酒吧景观绝佳，值得体验', date: '2024-03-08' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h3',
+                name: '北京国贸大酒店',
+                star: 5,
+                city: '北京',
+                district: '国贸/CBD',
+                rating: 4.6,
+                gradient: 'linear-gradient(135deg, #4facfe, #00f2fe)',
+                tags: ['CBD核心', '国贸商圈', '空中大堂', '商务首选'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', '行政酒廊', '会议室', '代客泊车', '商务中心', '洗衣服务'],
+                rooms: [
+                    { id: 'r7', name: '高级大床房', originalPrice: 2200, basePrice: 1430, capacity: 2, bedType: '大床', size: '45㎡' },
+                    { id: 'r8', name: 'CBD景观套房', originalPrice: 3800, basePrice: 2470, capacity: 2, bedType: '大床', size: '72㎡' },
+                    { id: 'r9', name: '商务双床房', originalPrice: 2400, basePrice: 1560, capacity: 2, bedType: '双床', size: '48㎡' }
+                ],
+                reviews: [
+                    { user: '陈总监', rating: 4.6, comment: '地理位置优越，出差必住', date: '2024-03-14' },
+                    { user: '刘经理', rating: 4.5, comment: '服务专业高效，早餐很好', date: '2024-03-05' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h4',
+                name: '北京王府井希尔顿酒店',
+                star: 5,
+                city: '北京',
+                district: '王府井/东单',
+                rating: 4.5,
+                gradient: 'linear-gradient(135deg, #43e97b, #38f9d7)',
+                tags: ['王府井', '故宫步行', '老北京体验', '购物便利'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', '会议室', '中餐厅', '西餐厅', '礼宾服务', '洗衣服务'],
+                rooms: [
+                    { id: 'r10', name: '行政大床房', originalPrice: 1800, basePrice: 1170, capacity: 2, bedType: '大床', size: '38㎡' },
+                    { id: 'r11', name: '王府井景观套房', originalPrice: 3200, basePrice: 2080, capacity: 2, bedType: '大床', size: '65㎡' },
+                    { id: 'r12', name: '家庭双床房', originalPrice: 2000, basePrice: 1300, capacity: 3, bedType: '双床', size: '42㎡' }
+                ],
+                reviews: [
+                    { user: '孙先生', rating: 4.5, comment: '步行可达故宫和王府井，方便', date: '2024-03-11' },
+                    { user: '周女士', rating: 4.4, comment: '房间干净整洁，服务态度好', date: '2024-03-06' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h5',
+                name: '深圳前海华侨城JW万豪酒店',
+                star: 5,
+                city: '深圳',
+                district: '南山/前海',
+                rating: 4.7,
+                gradient: 'linear-gradient(135deg, #fa709a, #fee140)',
+                tags: ['前海湾', '海景房', '无边泳池', '科技新区'],
+                facilities: ['免费WiFi', '健身房', '无边泳池', 'SPA中心', '行政酒廊', '海景餐厅', '代客泊车', '会议室'],
+                rooms: [
+                    { id: 'r13', name: '海景大床房', originalPrice: 2000, basePrice: 1300, capacity: 2, bedType: '大床', size: '45㎡' },
+                    { id: 'r14', name: '前海湾套房', originalPrice: 3500, basePrice: 2275, capacity: 2, bedType: '大床', size: '70㎡' },
+                    { id: 'r15', name: '豪华双床房', originalPrice: 2200, basePrice: 1430, capacity: 2, bedType: '双床', size: '48㎡' }
+                ],
+                reviews: [
+                    { user: '杨总', rating: 4.8, comment: '海景绝美，无边泳池太赞了', date: '2024-03-13' },
+                    { user: '吴先生', rating: 4.6, comment: '设施新，服务好，值得推荐', date: '2024-03-09' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h6',
+                name: '深圳福田香格里拉大酒店',
+                star: 5,
+                city: '深圳',
+                district: '福田CBD',
+                rating: 4.6,
+                gradient: 'linear-gradient(135deg, #a18cd1, #fbc2eb)',
+                tags: ['福田CBD', '会展中心', '购物天堂', '交通便利'],
+                facilities: ['免费WiFi', '健身房', '室外泳池', 'SPA中心', '行政酒廊', '中餐厅', '日餐厅', '代客泊车'],
+                rooms: [
+                    { id: 'r16', name: '豪华客房', originalPrice: 1600, basePrice: 1040, capacity: 2, bedType: '大床', size: '42㎡' },
+                    { id: 'r17', name: '地平线套房', originalPrice: 3000, basePrice: 1950, capacity: 2, bedType: '大床', size: '68㎡' },
+                    { id: 'r18', name: '行政双床房', originalPrice: 1800, basePrice: 1170, capacity: 2, bedType: '双床', size: '45㎡' }
+                ],
+                reviews: [
+                    { user: '马经理', rating: 4.6, comment: '位于CBD核心，出差超方便', date: '2024-03-10' },
+                    { user: '黄女士', rating: 4.5, comment: '香格里拉品质如一，很舒适', date: '2024-03-07' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h7',
+                name: '杭州西湖国宾馆',
+                star: 5,
+                city: '杭州',
+                district: '西湖/灵隐',
+                rating: 4.8,
+                gradient: 'linear-gradient(135deg, #ffecd2, #fcb69f)',
+                tags: ['西湖畔', '园林景观', '国宾级', '私密性强'],
+                facilities: ['免费WiFi', '健身房', '室外泳池', '园林步道', '中餐厅', '茶室', '自行车', '管家服务'],
+                rooms: [
+                    { id: 'r19', name: '园景标准房', originalPrice: 1500, basePrice: 975, capacity: 2, bedType: '大床', size: '40㎡' },
+                    { id: 'r20', name: '湖景别墅套房', originalPrice: 5000, basePrice: 3250, capacity: 2, bedType: '大床', size: '120㎡' },
+                    { id: 'r21', name: '园景双床房', originalPrice: 1600, basePrice: 1040, capacity: 2, bedType: '双床', size: '42㎡' }
+                ],
+                reviews: [
+                    { user: '林总', rating: 4.9, comment: '园林风景如画，仿佛置身世外', date: '2024-03-14' },
+                    { user: '何女士', rating: 4.7, comment: '环境清幽，服务周到，强烈推荐', date: '2024-03-11' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h8',
+                name: '杭州城中香格里拉酒店',
+                star: 4,
+                city: '杭州',
+                district: '武林/市中心',
+                rating: 4.4,
+                gradient: 'linear-gradient(135deg, #a1c4fd, #c2e9fb)',
+                tags: ['市中心', '武林广场', '交通枢纽', '性价比高'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', '行政酒廊', '中餐厅', '西餐厅', '会议室', '商务中心'],
+                rooms: [
+                    { id: 'r22', name: '高级大床房', originalPrice: 900, basePrice: 585, capacity: 2, bedType: '大床', size: '35㎡' },
+                    { id: 'r23', name: '行政套房', originalPrice: 1800, basePrice: 1170, capacity: 2, bedType: '大床', size: '58㎡' },
+                    { id: 'r24', name: '标准双床房', originalPrice: 1000, basePrice: 650, capacity: 2, bedType: '双床', size: '38㎡' }
+                ],
+                reviews: [
+                    { user: '钱先生', rating: 4.4, comment: '位置好，性价比高，出差常住', date: '2024-03-09' },
+                    { user: '郑女士', rating: 4.3, comment: '早餐不错，房间比较干净', date: '2024-03-04' }
+                ],
+                isFlashSale: false
+            },
+            {
+                id: 'h9',
+                name: '成都茂业JW万豪酒店',
+                star: 5,
+                city: '成都',
+                district: '锦江/春熙路',
+                rating: 4.5,
+                gradient: 'linear-gradient(135deg, #d4fc79, #96e6a1)',
+                tags: ['春熙路', '太古里', '美食聚集', '潮流地标'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', 'SPA中心', '行政酒廊', '全日餐厅', '代客泊车', '礼宾服务'],
+                rooms: [
+                    { id: 'r25', name: '豪华城景房', originalPrice: 1200, basePrice: 780, capacity: 2, bedType: '大床', size: '42㎡' },
+                    { id: 'r26', name: '行政套房', originalPrice: 2400, basePrice: 1560, capacity: 2, bedType: '大床', size: '65㎡' },
+                    { id: 'r27', name: '豪华双床房', originalPrice: 1300, basePrice: 845, capacity: 2, bedType: '双床', size: '44㎡' }
+                ],
+                reviews: [
+                    { user: '唐先生', rating: 4.5, comment: '位置绝佳，步行到太古里5分钟', date: '2024-03-12' },
+                    { user: '韩女士', rating: 4.4, comment: '服务热情，成都出差首选', date: '2024-03-08' }
+                ],
+                isFlashSale: true,
+                flashSaleDiscount: 0.8,
+                flashSaleExpiry: new Date(Date.now() + 3 * 3600000).toISOString()
+            },
+            {
+                id: 'h10',
+                name: '成都瑞吉酒店',
+                star: 5,
+                city: '成都',
+                district: '高新区',
+                rating: 4.6,
+                gradient: 'linear-gradient(135deg, #ff9a9e, #fecfef)',
+                tags: ['高新CBD', '管家服务', '顶层餐厅', '精致奢华'],
+                facilities: ['免费WiFi', '健身房', '室内泳池', 'SPA中心', '管家服务', '雪茄吧', '顶层餐厅', '代客泊车'],
+                rooms: [
+                    { id: 'r28', name: '瑞吉豪华房', originalPrice: 1800, basePrice: 1170, capacity: 2, bedType: '大床', size: '50㎡' },
+                    { id: 'r29', name: '瑞吉套房', originalPrice: 3500, basePrice: 2275, capacity: 2, bedType: '大床', size: '80㎡' },
+                    { id: 'r30', name: '大都会双床房', originalPrice: 2000, basePrice: 1300, capacity: 2, bedType: '双床', size: '52㎡' }
+                ],
+                reviews: [
+                    { user: '曹总', rating: 4.7, comment: '管家服务非常贴心，体验极佳', date: '2024-03-13' },
+                    { user: '冯女士', rating: 4.5, comment: '环境优雅，设施一流', date: '2024-03-09' }
+                ],
+                isFlashSale: true,
+                flashSaleDiscount: 0.8,
+                flashSaleExpiry: new Date(Date.now() + 3 * 3600000).toISOString()
+            }
+        ];
+
+        const ENTERPRISES = [
+            {
+                id: 'e1',
+                name: '华为技术有限公司',
+                industry: '科技/通信',
+                scale: '10000+',
+                monthlyNights: 156,
+                trend: '+23%',
+                budget: '12M',
+                walletShare: '18%',
+                riskLevel: 'low',
+                policy: {
+                    tier1: { employee: 800, manager: 1200, director: 2000, vp: 3500 },
+                    tier2: { employee: 600, manager: 900, director: 1500, vp: 2800 },
+                    tier3: { employee: 450, manager: 700, director: 1200, vp: 2200 }
+                },
+                departments: [
+                    { name: '研发部', headcount: 3200, monthlyNights: 56 },
+                    { name: '销售部', headcount: 1800, monthlyNights: 48 },
+                    { name: '市场部', headcount: 900, monthlyNights: 32 },
+                    { name: '行政部', headcount: 600, monthlyNights: 20 }
+                ],
+                savingsSharePercent: 30,
+                approver: '王建国'
+            },
+            {
+                id: 'e2',
+                name: '字节跳动',
+                industry: '互联网/科技',
+                scale: '5000+',
+                monthlyNights: 89,
+                trend: '-12%',
+                budget: '8M',
+                walletShare: '16%',
+                riskLevel: 'medium',
+                policy: {
+                    tier1: { employee: 700, manager: 1100, director: 1800, vp: 3200 },
+                    tier2: { employee: 550, manager: 850, director: 1400, vp: 2600 },
+                    tier3: { employee: 400, manager: 650, director: 1100, vp: 2000 }
+                },
+                departments: [
+                    { name: '产品部', headcount: 1500, monthlyNights: 28 },
+                    { name: '技术部', headcount: 2200, monthlyNights: 35 },
+                    { name: '运营部', headcount: 800, monthlyNights: 16 },
+                    { name: '商务部', headcount: 500, monthlyNights: 10 }
+                ],
+                savingsSharePercent: 30,
+                approver: '李明辉'
+            },
+            {
+                id: 'e3',
+                name: '蔚来汽车',
+                industry: '汽车/新能源',
+                scale: '2000+',
+                monthlyNights: 42,
+                trend: '+8%',
+                budget: '5M',
+                walletShare: '12%',
+                riskLevel: 'low',
+                policy: {
+                    tier1: { employee: 650, manager: 1000, director: 1600, vp: 2800 },
+                    tier2: { employee: 500, manager: 750, director: 1200, vp: 2200 },
+                    tier3: { employee: 380, manager: 600, director: 1000, vp: 1800 }
+                },
+                departments: [
+                    { name: '工程部', headcount: 800, monthlyNights: 15 },
+                    { name: '设计部', headcount: 400, monthlyNights: 10 },
+                    { name: '供应链', headcount: 350, monthlyNights: 12 },
+                    { name: '用户运营', headcount: 250, monthlyNights: 5 }
+                ],
+                savingsSharePercent: 30,
+                approver: '张海燕'
+            }
+        ];
+
+        const USERS = {
+            employee: {
+                id: 'u1',
+                name: '陈明',
+                role: 'employee',
+                title: '高级工程师',
+                level: 'employee',
+                enterpriseId: 'e1',
+                enterprise: '华为技术有限公司',
+                department: '研发部',
+                phone: '138****1234',
+                points: 2360
+            },
+            admin: {
+                id: 'u2',
+                name: '王建国',
+                role: 'admin',
+                title: '行政总监',
+                level: 'director',
+                enterpriseId: 'e1',
+                enterprise: '华为技术有限公司',
+                department: '行政部',
+                phone: '139****5678'
+            },
+            hotel: {
+                id: 'u3',
+                name: '赵经理',
+                role: 'hotel',
+                title: '收益经理',
+                hotelId: 'h1',
+                hotel: '上海外滩华尔道夫酒店',
+                phone: '137****9012'
+            }
+        };
+
+        const ORDERS = [
+            {
+                id: 'ord001',
+                hotelId: 'h1',
+                roomId: 'r1',
+                userId: 'u1',
+                hotelName: '上海外滩华尔道夫酒店',
+                roomName: '豪华大床房',
+                checkin: '2024-04-10',
+                checkout: '2024-04-12',
+                originalPrice: 5600,
+                finalPrice: 3640,
+                status: 'confirmed',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-20T10:30:00Z',
+                isCompliant: true,
+                savings: 1960
+            },
+            {
+                id: 'ord002',
+                hotelId: 'h3',
+                roomId: 'r7',
+                userId: 'u1',
+                hotelName: '北京国贸大酒店',
+                roomName: '高级大床房',
+                checkin: '2024-03-25',
+                checkout: '2024-03-27',
+                originalPrice: 4400,
+                finalPrice: 2860,
+                status: 'completed',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-15T14:20:00Z',
+                isCompliant: true,
+                savings: 1540
+            },
+            {
+                id: 'ord003',
+                hotelId: 'h5',
+                roomId: 'r13',
+                userId: 'u1',
+                hotelName: '深圳前海华侨城JW万豪酒店',
+                roomName: '海景大床房',
+                checkin: '2024-04-05',
+                checkout: '2024-04-06',
+                originalPrice: 2000,
+                finalPrice: 1300,
+                status: 'cancelled',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-18T09:15:00Z',
+                isCompliant: true,
+                savings: 700
+            },
+            {
+                id: 'ord004',
+                hotelId: 'h7',
+                roomId: 'r19',
+                userId: 'u1',
+                hotelName: '杭州西湖国宾馆',
+                roomName: '园景标准房',
+                checkin: '2024-04-15',
+                checkout: '2024-04-17',
+                originalPrice: 3000,
+                finalPrice: 1950,
+                status: 'pending_approval',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-22T16:45:00Z',
+                isCompliant: true,
+                savings: 1050
+            },
+            {
+                id: 'ord005',
+                hotelId: 'h9',
+                roomId: 'r25',
+                userId: 'u1',
+                hotelName: '成都茂业JW万豪酒店',
+                roomName: '豪华城景房',
+                checkin: '2024-04-20',
+                checkout: '2024-04-22',
+                originalPrice: 2400,
+                finalPrice: 1248,
+                status: 'confirmed',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-23T11:00:00Z',
+                isCompliant: true,
+                savings: 1152
+            },
+            {
+                id: 'ord006',
+                hotelId: 'h2',
+                roomId: 'r5',
+                userId: 'u2',
+                hotelName: '上海浦东丽思卡尔顿酒店',
+                roomName: '浦江套房',
+                checkin: '2024-04-08',
+                checkout: '2024-04-10',
+                originalPrice: 9600,
+                finalPrice: 6240,
+                status: 'confirmed',
+                guestName: '王建国',
+                guestPhone: '139****5678',
+                createdAt: '2024-03-19T08:30:00Z',
+                isCompliant: true,
+                savings: 3360
+            },
+            {
+                id: 'ord007',
+                hotelId: 'h4',
+                roomId: 'r10',
+                userId: 'u2',
+                hotelName: '北京王府井希尔顿酒店',
+                roomName: '行政大床房',
+                checkin: '2024-03-20',
+                checkout: '2024-03-22',
+                originalPrice: 3600,
+                finalPrice: 2340,
+                status: 'completed',
+                guestName: '王建国',
+                guestPhone: '139****5678',
+                createdAt: '2024-03-10T13:00:00Z',
+                isCompliant: true,
+                savings: 1260
+            },
+            {
+                id: 'ord008',
+                hotelId: 'h6',
+                roomId: 'r16',
+                userId: 'u1',
+                hotelName: '深圳福田香格里拉大酒店',
+                roomName: '豪华客房',
+                checkin: '2024-04-01',
+                checkout: '2024-04-03',
+                originalPrice: 3200,
+                finalPrice: 2080,
+                status: 'completed',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-12T15:30:00Z',
+                isCompliant: true,
+                savings: 1120
+            },
+            {
+                id: 'ord009',
+                hotelId: 'h10',
+                roomId: 'r28',
+                userId: 'u2',
+                hotelName: '成都瑞吉酒店',
+                roomName: '瑞吉豪华房',
+                checkin: '2024-04-18',
+                checkout: '2024-04-20',
+                originalPrice: 3600,
+                finalPrice: 1872,
+                status: 'pending_approval',
+                guestName: '王建国',
+                guestPhone: '139****5678',
+                createdAt: '2024-03-24T09:45:00Z',
+                isCompliant: false,
+                savings: 1728
+            },
+            {
+                id: 'ord010',
+                hotelId: 'h8',
+                roomId: 'r22',
+                userId: 'u1',
+                hotelName: '杭州城中香格里拉酒店',
+                roomName: '高级大床房',
+                checkin: '2024-03-28',
+                checkout: '2024-03-30',
+                originalPrice: 1800,
+                finalPrice: 1170,
+                status: 'completed',
+                guestName: '陈明',
+                guestPhone: '138****1234',
+                createdAt: '2024-03-16T10:20:00Z',
+                isCompliant: true,
+                savings: 630
+            }
+        ];
+
+        const COMPASS_DATA = {
+            enterpriseProduction: [
+                { name: '华为技术有限公司', monthlyNights: 156, revenue: 280000, trend: '+23%', tier: 'platinum' },
+                { name: '字节跳动', monthlyNights: 89, revenue: 160000, trend: '-12%', tier: 'gold' },
+                { name: '蔚来汽车', monthlyNights: 42, revenue: 75000, trend: '+8%', tier: 'silver' },
+                { name: '小红书', monthlyNights: 35, revenue: 58000, trend: '+15%', tier: 'silver' },
+                { name: '携程集团', monthlyNights: 28, revenue: 45000, trend: '-5%', tier: 'bronze' }
+            ],
+            priceHealth: [
+                { hotel: '上海外滩华尔道夫酒店', avgRate: 1820, marketRate: 2100, index: 0.87, status: 'healthy' },
+                { hotel: '北京国贸大酒店', avgRate: 1430, marketRate: 1500, index: 0.95, status: 'warning' },
+                { hotel: '深圳前海华侨城JW万豪酒店', avgRate: 1300, marketRate: 1250, index: 1.04, status: 'danger' },
+                { hotel: '杭州西湖国宾馆', avgRate: 975, marketRate: 1200, index: 0.81, status: 'healthy' },
+                { hotel: '成都茂业JW万豪酒店', avgRate: 780, marketRate: 850, index: 0.92, status: 'healthy' }
+            ],
+            churnAlerts: [
+                {
+                    enterprise: '字节跳动',
+                    level: 'high',
+                    reason: '连续3个月间夜量下降，降幅12%',
+                    suggestion: '建议提供专属折扣方案或增加积分奖励',
+                    monthlyTrend: [120, 108, 95, 89]
+                },
+                {
+                    enterprise: '携程集团',
+                    level: 'medium',
+                    reason: '竞品酒店获取部分份额，出差人数未降但选择分散',
+                    suggestion: '建议优化价格竞争力，加强企业专属权益',
+                    monthlyTrend: [38, 35, 32, 28]
+                }
+            ],
+            walletShare: [
+                { enterprise: '华为技术有限公司', totalBudget: 12000000, captured: 2160000, share: 0.18 },
+                { enterprise: '字节跳动', totalBudget: 8000000, captured: 1280000, share: 0.16 },
+                { enterprise: '蔚来汽车', totalBudget: 5000000, captured: 600000, share: 0.12 }
+            ],
+            demandForecast: [
+                { period: '本周', growth: '+35%', drivers: ['上海车展', '季度财报周'], suggestion: '建议上调热门城市房价5-8%' },
+                { period: '下周', growth: '+10%', drivers: ['常规商务出行'], suggestion: '维持当前价格策略' },
+                { period: '月底', growth: '-15%', drivers: ['假期前夕出行减少'], suggestion: '建议推出闪促活动刺激需求' }
+            ],
+            healthScore: {
+                overall: 78,
+                dimensions: [
+                    { name: '价格竞争力', score: 82 },
+                    { name: '企业留存', score: 75 },
+                    { name: '需求匹配', score: 80 },
+                    { name: '服务质量', score: 85 },
+                    { name: '收益效率', score: 72 },
+                    { name: '市场份额', score: 68 }
+                ],
+                cityRank: 3,
+                cityTotal: 27
+            }
+        };
+
+        const MONTHLY_TRENDS = [
+            { month: '10月', nights: 120, revenue: 216000 },
+            { month: '11月', nights: 135, revenue: 243000 },
+            { month: '12月', nights: 148, revenue: 266400 },
+            { month: '1月', nights: 110, revenue: 198000 },
+            { month: '2月', nights: 95, revenue: 171000 },
+            { month: '3月', nights: 156, revenue: 280800 }
+        ];
+
+        const LOYALTY_TIERS = [
+            { name: '普通', minNights: 0, discount: 1.0, color: '#999' },
+            { name: '银卡', minNights: 10, discount: 0.95, color: '#a0a0a0' },
+            { name: '金卡', minNights: 30, discount: 0.9, color: '#ffc107' },
+            { name: '铂金', minNights: 60, discount: 0.85, color: '#7c4dff' },
+            { name: '钻石', minNights: 100, discount: 0.8, color: '#00bcd4' }
+        ];
+
+        // ===================== HELPER FUNCTIONS =====================
+
+        function calculateAIPrice(originalPrice, basePrice, enterprise) {
+            if (!enterprise) return basePrice;
+            var tier = getLoyaltyTier(enterprise.monthlyNights);
+            return Math.round(basePrice * tier.discount);
+        }
+
+        function getLoyaltyTier(monthlyNights) {
+            var result = LOYALTY_TIERS[0];
+            for (var i = LOYALTY_TIERS.length - 1; i >= 0; i--) {
+                if (monthlyNights >= LOYALTY_TIERS[i].minNights) {
+                    result = LOYALTY_TIERS[i];
+                    break;
+                }
+            }
+            return result;
+        }
+
+        function getEnterprise(id) {
+            return ENTERPRISES.find(function(e) { return e.id === id; });
+        }
+
+        function getHotel(id) {
+            return HOTELS.find(function(h) { return h.id === id; });
+        }
+
+        function getCityTier(city) {
+            var tier1 = ['上海', '北京', '深圳', '广州'];
+            var tier2 = ['杭州', '成都', '南京', '武汉', '苏州'];
+            if (tier1.indexOf(city) !== -1) return 'tier1';
+            if (tier2.indexOf(city) !== -1) return 'tier2';
+            return 'tier3';
+        }
+
+        function getTravelStandard(enterprise, level, city) {
+            if (!enterprise || !enterprise.policy) return null;
+            var cityTier = getCityTier(city);
+            var policyTier = enterprise.policy[cityTier];
+            if (!policyTier) return null;
+            return policyTier[level] || policyTier['employee'];
+        }
+
+        // ===================== STATE MANAGEMENT =====================
+
+        var state = {
+            currentUser: null,
+            currentRoute: '/',
+            bookingDraft: null,
+            orders: ORDERS.slice(),
+            notifications: []
+        };
+
+        function setState(updates) {
+            Object.assign(state, updates);
+        }
+
+        function isLoggedIn() {
+            return state.currentUser !== null;
+        }
+
+        function requireLogin(role) {
+            if (!isLoggedIn()) {
+                navigate('/login');
+                return false;
+            }
+            if (role && state.currentUser.role !== role) {
+                navigate('/');
+                return false;
+            }
+            return true;
+        }
+
+        // ===================== HASH ROUTER =====================
+
+        var routes = {};
+        var eventHandlers = {};
+
+        function registerRoute(path, renderFn) {
+            routes[path] = renderFn;
+        }
+
+        function navigate(path) {
+            window.location.hash = '#' + path;
+        }
+
+        function getCurrentPath() {
+            var hash = window.location.hash.slice(1);
+            return hash || '/';
+        }
+
+        function matchRoute(path) {
+            if (routes[path]) {
+                return { handler: routes[path], params: {} };
+            }
+            var routeKeys = Object.keys(routes);
+            for (var i = 0; i < routeKeys.length; i++) {
+                var routePattern = routeKeys[i];
+                var paramNames = [];
+                var regexStr = routePattern.replace(/:([^/]+)/g, function(match, paramName) {
+                    paramNames.push(paramName);
+                    return '([^/]+)';
+                });
+                var regex = new RegExp('^' + regexStr + '$');
+                var result = path.match(regex);
+                if (result) {
+                    var params = {};
+                    paramNames.forEach(function(name, index) {
+                        params[name] = result[index + 1];
+                    });
+                    return { handler: routes[routePattern], params: params };
+                }
+            }
+            return null;
+        }
+
+        function render() {
+            var path = getCurrentPath();
+            state.currentRoute = path;
+            var matched = matchRoute(path);
+            var app = document.getElementById('app');
+            if (matched) {
+                app.innerHTML = matched.handler(matched.params);
+            } else {
+                app.innerHTML = renderNotFound();
+            }
+            bindEvents();
+            startFlashTimers();
+        }
+
+        function startFlashTimers() {
+            var els = document.querySelectorAll('[data-countdown]');
+            for (var i = 0; i < els.length; i++) {
+                (function(el) {
+                    var expiry = new Date(el.getAttribute('data-countdown')).getTime();
+                    function tick() {
+                        var now = Date.now();
+                        var diff = expiry - now;
+                        if (diff <= 0) { el.textContent = '已结束'; return; }
+                        var h = Math.floor(diff / 3600000);
+                        var m = Math.floor((diff % 3600000) / 60000);
+                        var s = Math.floor((diff % 60000) / 1000);
+                        el.textContent = h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                    }
+                    tick();
+                    var timer = setInterval(function() {
+                        if (!document.body.contains(el)) { clearInterval(timer); return; }
+                        tick();
+                    }, 1000);
+                })(els[i]);
+            }
+        }
+
+        function renderNotFound() {
+            return renderHeader() +
+                '<div class="page-container" style="text-align:center;padding:80px 24px;">' +
+                '<h2 style="margin-bottom:12px;">404 - 页面未找到</h2>' +
+                '<p style="color:var(--text-muted);">您访问的页面不存在</p>' +
+                '<button class="btn btn-primary" data-action="goHome" style="margin-top:20px;">返回首页</button>' +
+                '</div>';
+        }
+
+        function bindEvents() {
+            document.getElementById('app').addEventListener('click', function(e) {
+                var target = e.target.closest('[data-action]');
+                if (target) {
+                    var action = target.getAttribute('data-action');
+                    var handler = eventHandlers[action];
+                    if (handler) {
+                        handler(target, e);
+                    }
+                }
+            });
+        }
+
+        function registerHandler(name, fn) {
+            eventHandlers[name] = fn;
+        }
+
+        window.addEventListener('hashchange', render);
+        window.addEventListener('DOMContentLoaded', render);
+
+        // ===================== SHARED COMPONENTS =====================
+
+        function renderHeader() {
+            if (!isLoggedIn()) {
+                return '<div class="header"><div class="header-inner">' +
+                    '<div class="logo" data-action="goHome">聚栖 JuQi <span class="logo-sub">AI商旅酒店直连平台</span></div>' +
+                    '<div class="header-user">' +
+                    '<button class="btn btn-outline btn-sm" data-action="goLogin">登录</button>' +
+                    '<button class="btn btn-primary btn-sm" data-action="goLogin">注册</button>' +
+                    '</div></div></div>';
+            }
+            var user = state.currentUser;
+            var navLinks = '';
+            if (user.role === 'employee') {
+                navLinks = '<a class="nav-link' + (state.currentRoute === '/hotels' ? ' active' : '') + '" data-action="navTo" data-path="/hotels">搜索酒店</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/orders' ? ' active' : '') + '" data-action="navTo" data-path="/orders">我的订单</a>';
+            } else if (user.role === 'admin') {
+                navLinks = '<a class="nav-link' + (state.currentRoute === '/admin' ? ' active' : '') + '" data-action="navTo" data-path="/admin">工作台</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/admin/policy' ? ' active' : '') + '" data-action="navTo" data-path="/admin/policy">差旅政策</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/admin/approval' ? ' active' : '') + '" data-action="navTo" data-path="/admin/approval">审批中心</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/admin/reports' ? ' active' : '') + '" data-action="navTo" data-path="/admin/reports">差旅报表</a>';
+            } else if (user.role === 'hotel') {
+                navLinks = '<a class="nav-link' + (state.currentRoute === '/hotel-admin' ? ' active' : '') + '" data-action="navTo" data-path="/hotel-admin">工作台</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/hotel-admin/compass' ? ' active' : '') + '" data-action="navTo" data-path="/hotel-admin/compass">经营罗盘</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/hotel-admin/rooms' ? ' active' : '') + '" data-action="navTo" data-path="/hotel-admin/rooms">房型定价</a>' +
+                    '<a class="nav-link' + (state.currentRoute === '/hotel-admin/clients' ? ' active' : '') + '" data-action="navTo" data-path="/hotel-admin/clients">企业客户</a>';
+            }
+            var roleBadgeClass = 'role-badge role-' + user.role;
+            var roleLabel = user.role === 'employee' ? '员工' : (user.role === 'admin' ? '管理员' : '酒店');
+            return '<div class="header"><div class="header-inner">' +
+                '<div class="logo" data-action="goHome">聚栖 JuQi <span class="logo-sub">AI商旅酒店直连平台</span></div>' +
+                '<div class="header-nav">' + navLinks + '</div>' +
+                '<div class="header-user">' +
+                '<span class="' + roleBadgeClass + '">' + roleLabel + '</span>' +
+                '<span>' + user.name + '</span>' +
+                '<button class="btn btn-sm btn-outline" data-action="logout">退出</button>' +
+                '</div></div></div>';
+        }
+
+        function renderStatCards(cards) {
+            var html = '<div class="stat-cards">';
+            cards.forEach(function(card) {
+                html += '<div class="stat-card">' +
+                    '<div class="stat-label">' + card.label + '</div>' +
+                    '<div class="stat-value">' + card.value + (card.unit ? '<span class="stat-unit">' + card.unit + '</span>' : '') + '</div>' +
+                    (card.sub ? '<div class="stat-sub">' + card.sub + '</div>' : '') +
+                    '</div>';
+            });
+            html += '</div>';
+            return html;
+        }
+
+        function renderBarChart(data, labels, maxVal, color) {
+            var html = '<div class="bar-chart">';
+            for (var i = 0; i < data.length; i++) {
+                var height = maxVal > 0 ? Math.round((data[i] / maxVal) * 100) : 0;
+                html += '<div class="bar-col">' +
+                    '<div class="bar-value">' + data[i] + '</div>' +
+                    '<div class="bar" style="height:' + height + '%;background:' + (color || 'var(--primary)') + ';"></div>' +
+                    '<div class="bar-label">' + labels[i] + '</div>' +
+                    '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function renderProgressBar(value, max, color) {
+            var percent = max > 0 ? Math.round((value / max) * 100) : 0;
+            return '<div class="progress-wrap">' +
+                '<div class="progress-bar" style="width:' + percent + '%;background:' + (color || 'var(--primary)') + ';"></div>' +
+                '</div>' +
+                '<div class="progress-text">' + percent + '%</div>';
+        }
+
+        function renderTable(headers, rows, options) {
+            options = options || {};
+            var html = '<table class="data-table"><thead><tr>';
+            headers.forEach(function(h) {
+                html += '<th>' + h + '</th>';
+            });
+            html += '</tr></thead><tbody>';
+            rows.forEach(function(row) {
+                html += '<tr>';
+                row.forEach(function(cell, idx) {
+                    if (options.render && options.render[idx]) {
+                        html += '<td>' + options.render[idx](cell) + '</td>';
+                    } else {
+                        html += '<td>' + (cell !== null && cell !== undefined ? cell : '') + '</td>';
+                    }
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            return html;
+        }
+
+        function renderTags(tags, colorMap) {
+            colorMap = colorMap || {};
+            var html = '';
+            tags.forEach(function(tag) {
+                var style = colorMap[tag] ? 'background:' + colorMap[tag] + ';color:#fff;' : '';
+                html += '<span class="tag" style="' + style + '">' + tag + '</span>';
+            });
+            return html;
+        }
+
+        function showToast(message, type) {
+            type = type || 'success';
+            var existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(function() {
+                toast.classList.add('show');
+            }, 10);
+            setTimeout(function() {
+                toast.classList.remove('show');
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function renderTrend(value) {
+            if (!value) return '<span class="trend-flat">--</span>';
+            var str = String(value);
+            if (str.indexOf('+') === 0) {
+                return '<span class="trend-up">' + str + ' &#9650;</span>';
+            } else if (str.indexOf('-') === 0) {
+                return '<span class="trend-down">' + str + ' &#9660;</span>';
+            }
+            return '<span class="trend-flat">' + str + '</span>';
+        }
+
+        function renderRiskBadge(level) {
+            var colors = { high: 'var(--red)', medium: 'var(--orange)', low: 'var(--green)' };
+            var labels = { high: '高风险', medium: '中风险', low: '低风险' };
+            var bgColors = { high: 'rgba(255,68,68,0.1)', medium: 'rgba(255,105,19,0.1)', low: 'rgba(0,179,134,0.1)' };
+            return '<span class="risk-badge" style="background:' + bgColors[level] + ';color:' + colors[level] + ';">' + labels[level] + '</span>';
+        }
+
+        function renderStatusBadge(status) {
+            var map = {
+                confirmed: { label: '已确认', bg: 'rgba(0,134,246,0.1)', color: 'var(--primary)' },
+                completed: { label: '已完成', bg: 'rgba(0,179,134,0.1)', color: 'var(--green)' },
+                cancelled: { label: '已取消', bg: 'rgba(153,153,153,0.1)', color: 'var(--text-muted)' },
+                pending_approval: { label: '待审批', bg: 'rgba(255,105,19,0.1)', color: 'var(--orange)' },
+                approved: { label: '已批准', bg: 'rgba(0,179,134,0.1)', color: 'var(--green)' },
+                rejected: { label: '已拒绝', bg: 'rgba(255,68,68,0.1)', color: 'var(--red)' }
+            };
+            var info = map[status] || { label: status, bg: 'rgba(153,153,153,0.1)', color: 'var(--text-muted)' };
+            return '<span class="status-badge" style="background:' + info.bg + ';color:' + info.color + ';">' + info.label + '</span>';
+        }
+
+        // ===================== EVENT HANDLERS =====================
+
+        registerHandler('logout', function() {
+            setState({ currentUser: null });
+            navigate('/');
+        });
+
+        registerHandler('goHome', function() {
+            navigate('/');
+        });
+
+        registerHandler('goLogin', function() {
+            navigate('/login');
+        });
+
+        registerHandler('navTo', function(target) {
+            var path = target.getAttribute('data-path');
+            if (path) navigate(path);
+        });
+
+        registerHandler('switchTab', function(target) {
+            var tabId = target.getAttribute('data-tab');
+            if (!tabId) return;
+            // Deactivate sibling tabs
+            var tabBar = target.parentElement;
+            if (tabBar) {
+                var siblings = tabBar.children;
+                for (var i = 0; i < siblings.length; i++) {
+                    siblings[i].classList.remove('active');
+                    siblings[i].style.borderBottom = '';
+                    siblings[i].style.color = '';
+                    siblings[i].style.fontWeight = '';
+                }
+            }
+            target.classList.add('active');
+            // Hide all tab panels in nearest container
+            var container = target.closest('.card') || target.closest('.page-content') || target.closest('.page-container') || document.getElementById('app');
+            var panels = container.querySelectorAll('.tab-panel');
+            for (var i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active');
+                panels[i].style.display = 'none';
+            }
+            // Show target panel (try data-panel attribute first, then panel-id)
+            var targetPanel = container.querySelector('[data-panel="' + tabId + '"]') || document.getElementById('panel-' + tabId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+                targetPanel.style.display = 'block';
+            }
+        });
+
+        // ===================== PUBLIC + EMPLOYEE PAGES =====================
+
+// ===================== PAGE RENDERERS: PUBLIC + EMPLOYEE =====================
+// P1 Landing, P2 Login, P3 Register, P4 Hotel List, P5 Hotel Detail, P6 Booking, P7 Orders
+
+var _ordersFilter = 'all';
+
+// ===================== P1: BRAND LANDING PAGE =====================
+
+function renderLanding() {
+    var html = renderHeader();
+
+    // Hero section
+    html += '<div style="background:linear-gradient(135deg, #0086f6, #0052cc);padding:80px 24px 60px;text-align:center;color:#fff;">';
+    html += '<h1 style="font-size:42px;font-weight:700;margin-bottom:12px;color:#fff;">聚栖 JuQi</h1>';
+    html += '<p style="font-size:20px;opacity:0.95;margin-bottom:8px;">AI驱动的商旅酒店直连平台</p>';
+    html += '<p style="font-size:16px;opacity:0.8;margin-bottom:36px;">帮酒店经营好商旅客户，帮企业管好差旅支出</p>';
+    html += '<div style="display:flex;gap:16px;justify-content:center;">';
+    html += '<button class="btn" data-action="goRegister" style="background:#fff;color:#0086f6;border-color:#fff;padding:12px 32px;font-size:16px;font-weight:600;border-radius:8px;">酒店入驻</button>';
+    html += '<button class="btn" data-action="goRegister" style="background:transparent;color:#fff;border:2px solid #fff;padding:12px 32px;font-size:16px;font-weight:600;border-radius:8px;">企业注册</button>';
+    html += '</div>';
+    html += '</div>';
+
+    // Stats bar
+    html += '<div style="background:#fff;border-bottom:1px solid var(--border);">';
+    html += '<div style="max-width:1200px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;">';
+
+    var statsData = [
+        { value: '2,800+', label: '合作酒店' },
+        { value: '15,000+', label: '企业客户' },
+        { value: '¥8.6亿', label: '累计节省' },
+        { value: '98.5%', label: '客户满意度' }
+    ];
+
+    for (var si = 0; si < statsData.length; si++) {
+        html += '<div>';
+        html += '<div style="font-size:32px;font-weight:700;color:var(--primary);font-family:var(--font-num);line-height:1.2;">' + statsData[si].value + '</div>';
+        html += '<div style="font-size:14px;color:var(--text-secondary);margin-top:6px;">' + statsData[si].label + '</div>';
+        html += '</div>';
+    }
+
+    html += '</div></div>';
+
+    // Four engine cards
+    html += '<div style="max-width:1200px;margin:0 auto;padding:48px 24px;">';
+    html += '<h2 style="text-align:center;margin-bottom:8px;">四大核心引擎</h2>';
+    html += '<p style="text-align:center;color:var(--text-muted);margin-bottom:36px;">AI技术驱动，重构商旅酒店价值链</p>';
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">';
+
+    var engines = [
+        { icon: '&#x1F9ED;', title: 'AI商旅收益罗盘', desc: '帮酒店看清每一分商旅收入', color: 'var(--primary)' },
+        { icon: '&#x1F517;', title: 'AI商旅直连市场', desc: '去掉中间商，酒店直连企业', color: 'var(--green)' },
+        { icon: '&#x1F3E2;', title: '企业差旅管控中心', desc: '从报销驱动到预订驱动', color: 'var(--purple)' },
+        { icon: '&#x26A1;', title: '商旅尾房闪购', desc: '空房与临时差旅精准匹配', color: 'var(--orange)' }
+    ];
+
+    for (var ei = 0; ei < engines.length; ei++) {
+        html += '<div class="card" style="border-left:4px solid ' + engines[ei].color + ';padding:24px;">';
+        html += '<div style="font-size:28px;margin-bottom:12px;">' + engines[ei].icon + '</div>';
+        html += '<h3 style="margin-bottom:8px;">' + engines[ei].title + '</h3>';
+        html += '<p style="color:var(--text-secondary);margin:0;">' + engines[ei].desc + '</p>';
+        html += '</div>';
+    }
+
+    html += '</div></div>';
+
+    // Footer
+    html += '<div style="background:#fff;border-top:1px solid var(--border);padding:32px 24px;text-align:center;color:var(--text-muted);font-size:13px;">';
+    html += '&copy; 2026 聚栖 JuQi &middot; AI商旅酒店直连平台';
+    html += '</div>';
+
+    return html;
+}
+
+registerHandler('goRegister', function() {
+    navigate('/register');
+});
+
+// ===================== P2: LOGIN PAGE =====================
+
+function renderLogin() {
+    var html = renderHeader();
+
+    html += '<div style="max-width:420px;margin:60px auto;padding:0 24px;">';
+    html += '<div class="card" style="padding:32px;">';
+
+    // Logo
+    html += '<div style="text-align:center;margin-bottom:24px;">';
+    html += '<div style="font-size:24px;font-weight:700;color:var(--primary);">聚栖 JuQi</div>';
+    html += '<div style="font-size:13px;color:var(--text-muted);margin-top:4px;">AI商旅酒店直连平台</div>';
+    html += '</div>';
+
+    // Tab bar
+    html += '<div class="tab-bar">';
+    html += '<div class="tab active" data-action="switchTab" data-tab="login-employee">员工登录</div>';
+    html += '<div class="tab" data-action="switchTab" data-tab="login-admin">企业管理登录</div>';
+    html += '<div class="tab" data-action="switchTab" data-tab="login-hotel">酒店登录</div>';
+    html += '</div>';
+
+    // Tab panels
+    var loginRoles = [
+        { key: 'employee', panel: 'login-employee', active: true },
+        { key: 'admin', panel: 'login-admin', active: false },
+        { key: 'hotel', panel: 'login-hotel', active: false }
+    ];
+
+    for (var li = 0; li < loginRoles.length; li++) {
+        var lr = loginRoles[li];
+        html += '<div class="tab-panel' + (lr.active ? ' active' : '') + '" data-panel="' + lr.panel + '">';
+
+        html += '<div class="form-group">';
+        html += '<label class="form-label">用户名</label>';
+        html += '<input type="text" class="input" placeholder="用户名/手机号">';
+        html += '</div>';
+
+        html += '<div class="form-group">';
+        html += '<label class="form-label">密码</label>';
+        html += '<input type="password" class="input" placeholder="密码">';
+        html += '</div>';
+
+        html += '<div class="form-group">';
+        html += '<button class="btn btn-outline btn-block" data-action="formLogin" data-role="' + lr.key + '">登录</button>';
+        html += '</div>';
+
+        // Divider
+        html += '<div style="display:flex;align-items:center;gap:12px;margin:20px 0;">';
+        html += '<div style="flex:1;height:1px;background:var(--border);"></div>';
+        html += '<span style="color:var(--text-muted);font-size:13px;">或</span>';
+        html += '<div style="flex:1;height:1px;background:var(--border);"></div>';
+        html += '</div>';
+
+        html += '<button class="btn btn-primary btn-block" data-action="demoLogin" data-role="' + lr.key + '">演示账户一键登录</button>';
+
+        html += '</div>';
+    }
+
+    html += '</div></div>';
+
+    return html;
+}
+
+registerHandler('demoLogin', function(target) {
+    var role = target.getAttribute('data-role');
+    var user = USERS[role];
+    if (!user) return;
+    var userCopy = {};
+    var userKeys = Object.keys(user);
+    for (var i = 0; i < userKeys.length; i++) {
+        userCopy[userKeys[i]] = user[userKeys[i]];
+    }
+    setState({ currentUser: userCopy });
+    showToast('欢迎回来，' + userCopy.name + '！', 'success');
+    var homeMap = { employee: '/hotels', admin: '/admin', hotel: '/hotel-admin' };
+    navigate(homeMap[role] || '/');
+});
+
+registerHandler('formLogin', function(target) {
+    var role = target.getAttribute('data-role');
+    var user = USERS[role];
+    if (!user) return;
+    var userCopy = {};
+    var userKeys = Object.keys(user);
+    for (var i = 0; i < userKeys.length; i++) {
+        userCopy[userKeys[i]] = user[userKeys[i]];
+    }
+    setState({ currentUser: userCopy });
+    showToast('欢迎回来，' + userCopy.name + '！', 'success');
+    var homeMap = { employee: '/hotels', admin: '/admin', hotel: '/hotel-admin' };
+    navigate(homeMap[role] || '/');
+});
+
+// ===================== P3: REGISTER PAGE =====================
+
+function renderRegister() {
+    var html = renderHeader();
+
+    html += '<div style="max-width:520px;margin:48px auto;padding:0 24px;">';
+    html += '<div class="card" style="padding:32px;">';
+
+    html += '<h2 style="text-align:center;margin-bottom:4px;">加入聚栖</h2>';
+    html += '<p style="text-align:center;color:var(--text-muted);margin-bottom:24px;">选择您的入驻类型</p>';
+
+    // Tab bar
+    html += '<div class="tab-bar">';
+    html += '<div class="tab active" data-action="switchTab" data-tab="reg-hotel">酒店入驻</div>';
+    html += '<div class="tab" data-action="switchTab" data-tab="reg-enterprise">企业注册</div>';
+    html += '</div>';
+
+    // Hotel tab
+    html += '<div class="tab-panel active" data-panel="reg-hotel">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">酒店名称</label>';
+    html += '<input type="text" class="input" placeholder="请输入酒店名称">';
+    html += '</div>';
+    html += '<div class="form-row">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">所在城市</label>';
+    html += '<select class="input">';
+    html += '<option value="">请选择城市</option>';
+    html += '<option value="上海">上海</option>';
+    html += '<option value="北京">北京</option>';
+    html += '<option value="深圳">深圳</option>';
+    html += '<option value="杭州">杭州</option>';
+    html += '<option value="成都">成都</option>';
+    html += '</select>';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">星级</label>';
+    html += '<select class="input">';
+    html += '<option value="">请选择星级</option>';
+    html += '<option value="3">3星</option>';
+    html += '<option value="4">4星</option>';
+    html += '<option value="5">5星</option>';
+    html += '</select>';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="form-row">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">联系人</label>';
+    html += '<input type="text" class="input" placeholder="联系人姓名">';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">手机号</label>';
+    html += '<input type="tel" class="input" placeholder="联系人手机号">';
+    html += '</div>';
+    html += '</div>';
+    html += '<button class="btn btn-primary btn-block" data-action="submitRegister" style="margin-top:8px;">提交入驻申请</button>';
+    html += '</div>';
+
+    // Enterprise tab
+    html += '<div class="tab-panel" data-panel="reg-enterprise">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">企业名称</label>';
+    html += '<input type="text" class="input" placeholder="请输入企业全称">';
+    html += '</div>';
+    html += '<div class="form-row">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">行业</label>';
+    html += '<select class="input">';
+    html += '<option value="">请选择行业</option>';
+    html += '<option value="科技">科技</option>';
+    html += '<option value="金融">金融</option>';
+    html += '<option value="制造">制造</option>';
+    html += '<option value="消费">消费</option>';
+    html += '<option value="医疗">医疗</option>';
+    html += '</select>';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">企业规模</label>';
+    html += '<select class="input">';
+    html += '<option value="">请选择规模</option>';
+    html += '<option value="100-500">100-500人</option>';
+    html += '<option value="500-2000">500-2000人</option>';
+    html += '<option value="2000-5000">2000-5000人</option>';
+    html += '<option value="5000+">5000+人</option>';
+    html += '</select>';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="form-row">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">联系人</label>';
+    html += '<input type="text" class="input" placeholder="联系人姓名">';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">手机号</label>';
+    html += '<input type="tel" class="input" placeholder="联系人手机号">';
+    html += '</div>';
+    html += '</div>';
+    html += '<button class="btn btn-primary btn-block" data-action="submitRegister" style="margin-top:8px;">提交注册申请</button>';
+    html += '</div>';
+
+    html += '</div></div>';
+
+    return html;
+}
+
+registerHandler('submitRegister', function() {
+    showToast('注册成功！请登录', 'success');
+    navigate('/login');
+});
+
+// ===================== P4: HOTEL SEARCH/LIST PAGE =====================
+
+function renderHotelList() {
+    if (!requireLogin()) return '';
+
+    var user = state.currentUser;
+    var enterprise = user.enterpriseId ? getEnterprise(user.enterpriseId) : null;
+
+    var html = renderHeader();
+    html += '<div class="page-container">';
+
+    // Search bar
+    html += '<div class="card" style="margin-bottom:20px;padding:16px 20px;">';
+    html += '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">';
+
+    html += '<select class="input" id="search-city" style="width:140px;">';
+    html += '<option value="all">全部城市</option>';
+    html += '<option value="上海">上海</option>';
+    html += '<option value="北京">北京</option>';
+    html += '<option value="深圳">深圳</option>';
+    html += '<option value="杭州">杭州</option>';
+    html += '<option value="成都">成都</option>';
+    html += '</select>';
+
+    html += '<input type="date" class="input" id="search-checkin" value="2026-04-20" style="width:160px;">';
+    html += '<input type="date" class="input" id="search-checkout" value="2026-04-21" style="width:160px;">';
+    html += '<input type="text" class="input" id="search-keyword" placeholder="搜索酒店名称/关键词" style="flex:1;min-width:180px;">';
+    html += '<button class="btn btn-primary" data-action="searchHotels">搜索</button>';
+
+    html += '</div></div>';
+
+    // Content grid: sidebar + main
+    html += '<div class="content-grid">';
+
+    // Left sidebar filters
+    html += '<div>';
+    html += '<div class="card" style="padding:20px;">';
+    html += '<h4 style="margin-bottom:16px;">筛选条件</h4>';
+
+    // Price range
+    html += '<div style="margin-bottom:20px;">';
+    html += '<div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:10px;">价格范围</div>';
+    var priceRanges = ['¥0-500', '¥500-1000', '¥1000-2000', '¥2000+'];
+    for (var pri = 0; pri < priceRanges.length; pri++) {
+        html += '<label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text-primary);cursor:pointer;">';
+        html += '<input type="checkbox" style="accent-color:var(--primary);">';
+        html += priceRanges[pri];
+        html += '</label>';
+    }
+    html += '</div>';
+
+    // Star rating
+    html += '<div style="margin-bottom:20px;">';
+    html += '<div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:10px;">星级</div>';
+    var starFilters = ['5星', '4星', '3星'];
+    for (var sti = 0; sti < starFilters.length; sti++) {
+        html += '<label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text-primary);cursor:pointer;">';
+        html += '<input type="checkbox" style="accent-color:var(--primary);">';
+        html += starFilters[sti];
+        html += '</label>';
+    }
+    html += '</div>';
+
+    // Rating filter
+    html += '<div>';
+    html += '<div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:10px;">评分</div>';
+    var ratingFilters = [
+        { label: '4.5分以上', value: '4.5' },
+        { label: '4.0分以上', value: '4.0' },
+        { label: '全部', value: 'all' }
+    ];
+    for (var rti = 0; rti < ratingFilters.length; rti++) {
+        html += '<label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text-primary);cursor:pointer;">';
+        html += '<input type="radio" name="rating-filter" value="' + ratingFilters[rti].value + '"' + (ratingFilters[rti].value === 'all' ? ' checked' : '') + ' style="accent-color:var(--primary);">';
+        html += ratingFilters[rti].label;
+        html += '</label>';
+    }
+    html += '</div>';
+
+    html += '</div></div>';
+
+    // Main content
+    html += '<div>';
+
+    // Sort bar
+    html += '<div style="display:flex;gap:4px;margin-bottom:16px;background:var(--card-bg);border-radius:var(--radius);padding:8px 12px;border:1px solid var(--border);">';
+    var sortOptions = [
+        { label: '推荐排序', sort: 'default' },
+        { label: '价格从低到高', sort: 'price-asc' },
+        { label: '价格从高到低', sort: 'price-desc' },
+        { label: '好评优先', sort: 'rating' }
+    ];
+    for (var soi = 0; soi < sortOptions.length; soi++) {
+        var isActiveSort = soi === 0;
+        html += '<button class="btn btn-sm' + (isActiveSort ? ' btn-primary' : '') + '" data-action="sortHotels" data-sort="' + sortOptions[soi].sort + '" style="' + (!isActiveSort ? 'background:transparent;color:var(--text-secondary);border-color:transparent;' : '') + '">' + sortOptions[soi].label + '</button>';
+    }
+    html += '</div>';
+
+    // Hotel cards
+    for (var hi = 0; hi < HOTELS.length; hi++) {
+        var hotel = HOTELS[hi];
+        var lowestRoom = hotel.rooms[0];
+        for (var ri = 1; ri < hotel.rooms.length; ri++) {
+            if (hotel.rooms[ri].basePrice < lowestRoom.basePrice) {
+                lowestRoom = hotel.rooms[ri];
+            }
+        }
+
+        var aiPrice;
+        if (enterprise) {
+            aiPrice = calculateAIPrice(lowestRoom.originalPrice, lowestRoom.basePrice, enterprise);
+        } else {
+            aiPrice = lowestRoom.basePrice;
+        }
+
+        if (hotel.isFlashSale && hotel.flashSaleDiscount) {
+            aiPrice = Math.round(aiPrice * hotel.flashSaleDiscount);
+        }
+
+        html += '<div class="hotel-card" data-action="viewHotel" data-id="' + hotel.id + '">';
+
+        // Left: image
+        html += '<div class="hotel-image" style="background:' + hotel.gradient + ';">';
+        html += hotel.name;
+        html += '</div>';
+
+        // Middle: info
+        html += '<div class="hotel-info">';
+        html += '<div>';
+        html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">';
+        html += '<span style="font-size:16px;font-weight:600;">' + hotel.name + '</span>';
+        html += '<span class="star-badge">';
+        for (var si2 = 0; si2 < hotel.star; si2++) {
+            html += '&#9733;';
+        }
+        html += '</span>';
+        html += '</div>';
+        html += '<div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">' + hotel.city + ' &middot; ' + hotel.district + '</div>';
+        html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">';
+        html += '<span style="background:var(--primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;">' + hotel.rating + '</span>';
+        html += '<span style="font-size:12px;color:var(--text-muted);">' + hotel.reviews.length + '条点评</span>';
+        html += '</div>';
+        html += '</div>';
+        html += '<div class="hotel-tags">';
+        html += renderTags(hotel.tags);
+
+        if (hotel.isFlashSale) {
+            html += '<span class="flash-badge">&#9889; 闪购</span>';
+            if (hotel.flashSaleExpiry) {
+                html += ' <span style="font-size:12px;color:var(--orange);font-weight:500;" data-countdown="' + hotel.flashSaleExpiry + '"></span>';
+            }
+        }
+
+        html += '</div>';
+        html += '</div>';
+
+        // Right: price
+        html += '<div class="hotel-price">';
+        html += '<div style="font-size:12px;color:var(--text-muted);text-decoration:line-through;">&yen;' + lowestRoom.originalPrice + '</div>';
+        html += '<div style="display:flex;align-items:baseline;">';
+        html += '<span style="font-size:28px;font-weight:700;color:var(--orange);font-family:var(--font-num);">&yen;' + aiPrice + '</span>';
+        html += '<span style="font-size:12px;color:var(--text-muted);margin-left:2px;">起</span>';
+        html += '</div>';
+        html += '<button class="btn btn-primary btn-sm" style="margin-top:8px;" data-action="viewHotel" data-id="' + hotel.id + '">查看详情</button>';
+        html += '</div>';
+
+        html += '</div>';
+    }
+
+    html += '</div>';
+    html += '</div>'; // end content-grid
+    html += '</div>'; // end page-container
+
+    return html;
+}
+
+registerHandler('viewHotel', function(target) {
+    var id = target.getAttribute('data-id');
+    if (id) {
+        navigate('/hotel/' + id);
+    }
+});
+
+registerHandler('searchHotels', function() {
+    render();
+});
+
+registerHandler('sortHotels', function(target) {
+    // Re-render with sort applied (visual feedback via active button state)
+    render();
+});
+
+// ===================== P5: HOTEL DETAIL PAGE =====================
+
+function renderHotelDetail(params) {
+    if (!requireLogin()) return '';
+
+    var hotel = getHotel(params.id);
+    if (!hotel) {
+        return renderHeader() +
+            '<div class="page-container" style="text-align:center;padding:80px 24px;">' +
+            '<h2 style="margin-bottom:12px;">酒店未找到</h2>' +
+            '<p style="color:var(--text-muted);">未找到对应酒店信息</p>' +
+            '<button class="btn btn-primary" data-action="navTo" data-path="/hotels" style="margin-top:20px;">返回搜索</button>' +
+            '</div>';
+    }
+
+    var user = state.currentUser;
+    var enterprise = user.enterpriseId ? getEnterprise(user.enterpriseId) : null;
+    var tier = getLoyaltyTier(enterprise ? enterprise.monthlyNights : 0);
+
+    var html = renderHeader();
+
+    // Hero area
+    html += '<div style="background:' + hotel.gradient + ';height:200px;display:flex;align-items:flex-end;padding:32px;position:relative;">';
+    html += '<div style="color:#fff;">';
+    html += '<h1 style="color:#fff;font-size:28px;margin-bottom:4px;">' + hotel.name + '</h1>';
+    html += '<div style="display:flex;align-items:center;gap:8px;">';
+    html += '<span class="star-badge" style="color:#fff;">';
+    for (var sh = 0; sh < hotel.star; sh++) {
+        html += '&#9733;';
+    }
+    html += '</span>';
+    html += '</div>';
+    html += '</div></div>';
+
+    html += '<div class="page-container">';
+
+    // Info section
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">';
+    html += '<span style="font-size:14px;color:var(--text-secondary);">' + hotel.city + ' &middot; ' + hotel.district + '</span>';
+    html += '<span style="background:var(--primary);color:#fff;padding:3px 10px;border-radius:4px;font-size:13px;font-weight:600;">' + hotel.rating + ' 分</span>';
+    html += '</div>';
+    html += '<div class="hotel-tags" style="margin-top:12px;">';
+    html += renderTags(hotel.tags);
+    html += '</div>';
+    html += '</div>';
+
+    // Room types section
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<h3 style="margin-bottom:16px;">房型与价格</h3>';
+
+    if (enterprise && tier) {
+        html += '<div class="alert alert-info" style="margin-bottom:16px;">';
+        html += '&#x1F451; 您的企业享有 <strong>' + tier.name + '</strong> 等级优惠（月均 ' + enterprise.monthlyNights + ' 间夜），协议折扣 ' + Math.round(tier.discount * 100) + '%';
+        html += '</div>';
+    }
+
+    for (var rmi = 0; rmi < hotel.rooms.length; rmi++) {
+        var room = hotel.rooms[rmi];
+        var roomAiPrice;
+        if (enterprise) {
+            roomAiPrice = calculateAIPrice(room.originalPrice, room.basePrice, enterprise);
+        } else {
+            roomAiPrice = room.basePrice;
+        }
+
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;' + (rmi === hotel.rooms.length - 1 ? '' : '') + '">';
+
+        // Room info
+        html += '<div style="flex:1;">';
+        html += '<div style="font-size:16px;font-weight:600;margin-bottom:6px;">' + room.name + '</div>';
+        html += '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-bottom:6px;">';
+        html += '<span>' + room.size + '</span>';
+        html += '<span>' + room.bedType + '</span>';
+        html += '<span>' + room.capacity + '人入住</span>';
+        html += '</div>';
+        html += '<div class="hotel-tags">';
+        html += '<span class="tag">含早餐</span>';
+        html += '<span class="tag">免费取消</span>';
+        html += '</div>';
+        html += '</div>';
+
+        // Room price
+        html += '<div style="text-align:right;min-width:140px;">';
+        html += '<div style="font-size:12px;color:var(--text-muted);text-decoration:line-through;">&yen;' + room.originalPrice + '</div>';
+        html += '<div style="font-size:24px;font-weight:700;color:var(--orange);font-family:var(--font-num);" title="' + tier.name + '等级价">&yen;' + roomAiPrice + '</div>';
+        html += '<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">' + tier.name + '协议价</div>';
+        html += '<button class="btn btn-primary btn-sm" data-action="startBooking" data-hotel-id="' + hotel.id + '" data-room-id="' + room.id + '">预订</button>';
+        html += '</div>';
+
+        html += '</div>';
+    }
+
+    html += '</div>';
+
+    // Facilities section
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<h3 style="margin-bottom:16px;">酒店设施</h3>';
+    html += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">';
+    for (var fi = 0; fi < hotel.facilities.length; fi++) {
+        html += '<div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);">';
+        html += '<span style="color:var(--green);">&#10003;</span> ' + hotel.facilities[fi];
+        html += '</div>';
+    }
+    html += '</div></div>';
+
+    // Reviews section
+    html += '<div class="card">';
+    html += '<h3 style="margin-bottom:16px;">住客评价 (' + hotel.reviews.length + ')</h3>';
+    for (var rvi = 0; rvi < hotel.reviews.length; rvi++) {
+        var review = hotel.reviews[rvi];
+        html += '<div style="padding:12px 0;' + (rvi < hotel.reviews.length - 1 ? 'border-bottom:1px solid var(--border);' : '') + '">';
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">';
+        html += '<div style="display:flex;align-items:center;gap:8px;">';
+        html += '<span style="font-weight:500;">' + review.user + '</span>';
+        html += '<span class="star-badge">';
+        var fullStars = Math.floor(review.rating);
+        for (var svi = 0; svi < fullStars; svi++) {
+            html += '&#9733;';
+        }
+        if (review.rating % 1 >= 0.5) {
+            html += '&#9734;';
+        }
+        html += '</span>';
+        html += '<span style="font-size:13px;font-weight:600;color:var(--primary);">' + review.rating + '</span>';
+        html += '</div>';
+        html += '<span style="font-size:12px;color:var(--text-muted);">' + review.date + '</span>';
+        html += '</div>';
+        html += '<p style="font-size:13px;color:var(--text-secondary);margin:0;">' + review.comment + '</p>';
+        html += '</div>';
+    }
+    html += '</div>';
+
+    html += '</div>'; // end page-container
+
+    return html;
+}
+
+registerHandler('startBooking', function(target) {
+    var hotelId = target.getAttribute('data-hotel-id');
+    var roomId = target.getAttribute('data-room-id');
+    var hotel = getHotel(hotelId);
+    if (!hotel) return;
+
+    var room = null;
+    for (var i = 0; i < hotel.rooms.length; i++) {
+        if (hotel.rooms[i].id === roomId) {
+            room = hotel.rooms[i];
+            break;
+        }
+    }
+    if (!room) return;
+
+    var user = state.currentUser;
+    var enterprise = user.enterpriseId ? getEnterprise(user.enterpriseId) : null;
+    var aiPrice;
+    if (enterprise) {
+        aiPrice = calculateAIPrice(room.originalPrice, room.basePrice, enterprise);
+    } else {
+        aiPrice = room.basePrice;
+    }
+
+    setState({
+        bookingDraft: {
+            hotelId: hotelId,
+            roomId: roomId,
+            hotelName: hotel.name,
+            roomName: room.name,
+            checkin: '2026-04-20',
+            checkout: '2026-04-21',
+            originalPrice: room.originalPrice,
+            finalPrice: aiPrice,
+            city: hotel.city
+        }
+    });
+
+    navigate('/booking');
+});
+
+// ===================== P6: BOOKING CONFIRMATION PAGE =====================
+
+function renderBooking() {
+    if (!requireLogin()) return '';
+
+    if (!state.bookingDraft) {
+        navigate('/hotels');
+        return '';
+    }
+
+    var draft = state.bookingDraft;
+    var user = state.currentUser;
+    var enterprise = user.enterpriseId ? getEnterprise(user.enterpriseId) : null;
+    var standard = null;
+    if (enterprise) {
+        standard = getTravelStandard(enterprise, user.level || 'employee', draft.city);
+    }
+
+    var html = renderHeader();
+    html += '<div style="max-width:720px;margin:0 auto;padding:24px;">';
+
+    html += '<h2 style="margin-bottom:20px;">确认预订</h2>';
+
+    // Order summary card
+    html += '<div class="card" style="margin-bottom:16px;">';
+    html += '<h4 style="margin-bottom:12px;">订单信息</h4>';
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;">';
+    html += '<div><span style="color:var(--text-muted);">酒店：</span>' + draft.hotelName + '</div>';
+    html += '<div><span style="color:var(--text-muted);">房型：</span>' + draft.roomName + '</div>';
+    html += '<div><span style="color:var(--text-muted);">入住：</span>' + draft.checkin + '</div>';
+    html += '<div><span style="color:var(--text-muted);">离店：</span>' + draft.checkout + '</div>';
+    html += '</div></div>';
+
+    // Guest info card
+    html += '<div class="card" style="margin-bottom:16px;">';
+    html += '<h4 style="margin-bottom:12px;">入住人信息</h4>';
+    html += '<div class="form-row">';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">姓名</label>';
+    html += '<input type="text" class="input" id="guest-name" value="' + user.name + '">';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">手机号</label>';
+    html += '<input type="text" class="input" id="guest-phone" value="' + (user.phone || '') + '">';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">特殊要求</label>';
+    html += '<textarea class="input" placeholder="如有特殊要求请在此填写"></textarea>';
+    html += '</div>';
+    html += '</div>';
+
+    // Compliance check
+    if (enterprise && standard !== null) {
+        var savings = standard - draft.finalPrice;
+
+        if (draft.finalPrice <= standard && savings > 0) {
+            var pointsReward = Math.round(savings * enterprise.savingsSharePercent / 100);
+            html += '<div class="alert alert-info">';
+            html += '&#x1F389; 比差旅标准节省&yen;' + savings + '，您将获得&yen;' + pointsReward + '积分奖励';
+            html += '</div>';
+        }
+
+        if (draft.finalPrice <= standard) {
+            html += '<div class="alert alert-success">';
+            html += '&#x2705; 符合差旅标准（上限&yen;' + standard + '/晚）';
+            html += '</div>';
+        } else {
+            var overDiff = draft.finalPrice - standard;
+            html += '<div class="alert alert-warning">';
+            html += '&#x26A0;&#xFE0F; 超出差旅标准&yen;' + overDiff + '，提交后需审批';
+            html += '</div>';
+            html += '<div class="form-group">';
+            html += '<label class="form-label">超标原因</label>';
+            html += '<textarea class="input" id="over-reason" placeholder="请填写超出差旅标准的原因"></textarea>';
+            html += '</div>';
+        }
+    }
+
+    // Price breakdown
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<h4 style="margin-bottom:12px;">费用明细</h4>';
+    html += '<div style="font-size:14px;">';
+    html += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;">';
+    html += '<span style="color:var(--text-secondary);">房费 &times; 1晚</span>';
+    html += '<span>&yen;' + draft.finalPrice + '</span>';
+    html += '</div>';
+    html += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;">';
+    html += '<span style="color:var(--text-secondary);">服务费</span>';
+    html += '<span>&yen;0</span>';
+    html += '</div>';
+    html += '<div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);font-weight:600;">';
+    html += '<span>合计</span>';
+    html += '<span style="font-size:20px;color:var(--orange);font-family:var(--font-num);">&yen;' + draft.finalPrice + '</span>';
+    html += '</div>';
+
+    if (draft.originalPrice > draft.finalPrice) {
+        html += '<div style="text-align:right;font-size:12px;color:var(--green);margin-top:4px;">比门市价节省 &yen;' + (draft.originalPrice - draft.finalPrice) + '</div>';
+    }
+
+    html += '</div></div>';
+
+    // Submit button
+    html += '<button class="btn btn-primary btn-block" data-action="submitBooking" style="padding:14px;font-size:16px;">提交订单</button>';
+
+    html += '</div>';
+
+    return html;
+}
+
+registerHandler('submitBooking', function() {
+    var draft = state.bookingDraft;
+    if (!draft) return;
+
+    var user = state.currentUser;
+    var enterprise = user.enterpriseId ? getEnterprise(user.enterpriseId) : null;
+    var standard = null;
+    if (enterprise) {
+        standard = getTravelStandard(enterprise, user.level || 'employee', draft.city);
+    }
+
+    var isCompliant = true;
+    var orderStatus = 'confirmed';
+    if (standard !== null && draft.finalPrice > standard) {
+        isCompliant = false;
+        orderStatus = 'pending_approval';
+    }
+
+    var orderId = 'ord' + String(Date.now()).slice(-6);
+    var newOrder = {
+        id: orderId,
+        hotelId: draft.hotelId,
+        roomId: draft.roomId,
+        userId: user.id,
+        hotelName: draft.hotelName,
+        roomName: draft.roomName,
+        checkin: draft.checkin,
+        checkout: draft.checkout,
+        originalPrice: draft.originalPrice,
+        finalPrice: draft.finalPrice,
+        status: orderStatus,
+        guestName: user.name,
+        guestPhone: user.phone || '',
+        createdAt: new Date().toISOString(),
+        isCompliant: isCompliant,
+        savings: draft.originalPrice - draft.finalPrice
+    };
+
+    state.orders.push(newOrder);
+    ORDERS.push(newOrder);
+
+    setState({ bookingDraft: null });
+
+    if (orderStatus === 'pending_approval') {
+        showToast('订单已提交，等待审批', 'warning');
+    } else {
+        showToast('预订成功！', 'success');
+    }
+
+    navigate('/orders');
+});
+
+// ===================== P7: MY ORDERS PAGE =====================
+
+function renderOrders() {
+    if (!requireLogin()) return '';
+
+    var user = state.currentUser;
+    var html = renderHeader();
+    html += '<div class="page-container">';
+
+    // Points balance card
+    html += '<div class="card" style="margin-bottom:20px;background:linear-gradient(135deg, #0086f6, #0052cc);color:#fff;">';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;">';
+    html += '<div>';
+    html += '<div style="font-size:13px;opacity:0.85;margin-bottom:4px;">省钱积分余额</div>';
+    html += '<div style="font-size:32px;font-weight:700;font-family:var(--font-num);">' + (user.points || 0) + '<span style="font-size:14px;font-weight:400;margin-left:4px;">分</span></div>';
+    html += '</div>';
+    html += '<div style="font-size:13px;opacity:0.75;">选择符合标准的酒店可获得积分奖励</div>';
+    html += '</div></div>';
+
+    // Tab filter bar
+    html += '<div class="tab-bar" style="margin-bottom:20px;">';
+    var filterTabs = [
+        { label: '全部', filter: 'all' },
+        { label: '待入住', filter: 'confirmed' },
+        { label: '待审批', filter: 'pending_approval' },
+        { label: '已完成', filter: 'completed' },
+        { label: '已取消', filter: 'cancelled' }
+    ];
+    for (var fti = 0; fti < filterTabs.length; fti++) {
+        var isActive = _ordersFilter === filterTabs[fti].filter;
+        html += '<div class="tab' + (isActive ? ' active' : '') + '" data-action="filterOrders" data-filter="' + filterTabs[fti].filter + '">' + filterTabs[fti].label + '</div>';
+    }
+    html += '</div>';
+
+    // Filter orders by current user
+    var myOrders = [];
+    for (var oi = 0; oi < state.orders.length; oi++) {
+        if (state.orders[oi].userId === user.id) {
+            if (_ordersFilter === 'all' || state.orders[oi].status === _ordersFilter) {
+                myOrders.push(state.orders[oi]);
+            }
+        }
+    }
+
+    if (myOrders.length === 0) {
+        html += '<div class="card" style="text-align:center;padding:48px 24px;">';
+        html += '<div style="font-size:48px;margin-bottom:12px;opacity:0.3;">&#x1F4CB;</div>';
+        html += '<p style="color:var(--text-muted);">暂无订单记录</p>';
+        html += '<button class="btn btn-primary" data-action="navTo" data-path="/hotels" style="margin-top:16px;">去预订酒店</button>';
+        html += '</div>';
+    } else {
+        for (var mi = 0; mi < myOrders.length; mi++) {
+            var order = myOrders[mi];
+            html += '<div class="card" style="margin-bottom:12px;">';
+            html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">';
+            html += '<div>';
+            html += '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">订单号: ' + order.id + '</div>';
+            html += '<div style="font-size:16px;font-weight:600;">' + order.hotelName + '</div>';
+            html += '<div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">' + order.roomName + '</div>';
+            html += '</div>';
+            html += '<div>' + renderStatusBadge(order.status) + '</div>';
+            html += '</div>';
+
+            html += '<div style="display:flex;justify-content:space-between;align-items:flex-end;">';
+            html += '<div style="font-size:13px;color:var(--text-secondary);">';
+            html += '<div>' + order.checkin + ' 至 ' + order.checkout + '</div>';
+            html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">下单时间: ' + order.createdAt.replace('T', ' ').replace(/Z$/, '').slice(0, 16) + '</div>';
+            html += '</div>';
+
+            html += '<div style="text-align:right;">';
+            if (order.originalPrice > order.finalPrice) {
+                html += '<div style="font-size:12px;color:var(--text-muted);text-decoration:line-through;">&yen;' + order.originalPrice + '</div>';
+            }
+            html += '<div style="font-size:20px;font-weight:700;color:var(--text-primary);font-family:var(--font-num);">&yen;' + order.finalPrice + '</div>';
+            if (order.savings && order.savings > 0) {
+                html += '<div style="font-size:12px;color:var(--green);">节省 &yen;' + order.savings + '</div>';
+            }
+            html += '</div>';
+
+            html += '</div>';
+            html += '</div>';
+        }
+    }
+
+    html += '</div>';
+
+    return html;
+}
+
+registerHandler('filterOrders', function(target) {
+    var filter = target.getAttribute('data-filter');
+    if (filter) {
+        _ordersFilter = filter;
+    }
+    render();
+});
+
+// ===================== ROUTE REGISTRATIONS =====================
+
+registerRoute('/', renderLanding);
+registerRoute('/login', renderLogin);
+registerRoute('/register', renderRegister);
+registerRoute('/hotels', renderHotelList);
+registerRoute('/hotel/:id', renderHotelDetail);
+registerRoute('/booking', renderBooking);
+registerRoute('/orders', renderOrders);
+
+
+        // ===================== ENTERPRISE ADMIN PAGES =====================
+
+// ===================== P8: Enterprise Dashboard =====================
+
+function renderAdminDashboard() {
+    if (!requireLogin('admin')) return '';
+
+    var enterprise = getEnterprise(state.currentUser.enterpriseId);
+    var enterpriseOrders = state.orders.filter(function(o) {
+        return o.userId === 'u1' || o.userId === 'u2';
+    });
+
+    var pendingCount = enterpriseOrders.filter(function(o) {
+        return o.status === 'pending_approval';
+    }).length;
+
+    var html = renderHeader();
+    html += '<div class="page-container">';
+    html += '<div class="page-content">';
+
+    // Stat cards
+    html += renderStatCards([
+        { label: '本月差旅支出', value: '¥22.0', unit: '万' },
+        { label: '预订总数', value: enterpriseOrders.length, unit: '笔' },
+        { label: '节省金额', value: '¥4.8', unit: '万' },
+        { label: '待审批', value: pendingCount, unit: '件' }
+    ]);
+
+    // Two-column layout
+    html += '<div style="display:grid;grid-template-columns:60% 40%;gap:24px;margin-bottom:24px;">';
+
+    // Left: Recent bookings
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">最近预订</h4>';
+    var recentOrders = enterpriseOrders.slice().sort(function(a, b) {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+    }).slice(0, 5);
+    var tableHeaders = ['订单号', '预订人', '酒店', '金额', '状态'];
+    var tableRows = [];
+    for (var i = 0; i < recentOrders.length; i++) {
+        var order = recentOrders[i];
+        tableRows.push([
+            order.id,
+            order.guestName,
+            order.hotelName,
+            '¥' + order.finalPrice,
+            order.status
+        ]);
+    }
+    html += renderTable(tableHeaders, tableRows, {
+        render: {
+            4: function(cell) {
+                return renderStatusBadge(cell);
+            }
+        }
+    });
+    html += '</div>';
+
+    // Right: Spending trend
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">差旅支出趋势</h4>';
+    var chartData = [];
+    var chartLabels = [];
+    var maxRevenue = 0;
+    for (var j = 0; j < MONTHLY_TRENDS.length; j++) {
+        var val = Math.round(MONTHLY_TRENDS[j].revenue / 1000);
+        chartData.push(val);
+        chartLabels.push(MONTHLY_TRENDS[j].month);
+        if (val > maxRevenue) maxRevenue = val;
+    }
+    html += renderBarChart(chartData, chartLabels, maxRevenue, 'var(--primary)');
+    html += '</div>';
+
+    html += '</div>';
+
+    // Department spending section
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">部门支出排名</h4>';
+    var departments = enterprise.departments;
+    var maxNights = 0;
+    for (var k = 0; k < departments.length; k++) {
+        if (departments[k].monthlyNights > maxNights) {
+            maxNights = departments[k].monthlyNights;
+        }
+    }
+    for (var m = 0; m < departments.length; m++) {
+        var dept = departments[m];
+        html += '<div style="margin-bottom:16px;">';
+        html += '<div style="display:flex;justify-content:space-between;margin-bottom:6px;">';
+        html += '<span style="font-size:14px;color:var(--text-primary);">' + dept.name + '</span>';
+        html += '<span style="font-size:13px;color:var(--text-secondary);">' + dept.monthlyNights + ' 间夜</span>';
+        html += '</div>';
+        html += renderProgressBar(dept.monthlyNights, maxNights, 'var(--primary)');
+        html += '</div>';
+    }
+    html += '</div>';
+
+    html += '</div>';
+    html += '</div>';
+    return html;
+}
+
+// ===================== P9: Travel Policy Management =====================
+
+function renderAdminPolicy() {
+    if (!requireLogin('admin')) return '';
+
+    var enterprise = getEnterprise(state.currentUser.enterpriseId);
+
+    var html = renderHeader();
+    html += '<div class="page-container">';
+    html += '<div class="page-content">';
+    html += '<h2 class="page-title">差旅政策管理</h2>';
+    html += '<p class="page-subtitle">' + enterprise.name + '</p>';
+
+    // Card 1: Accommodation Standards
+    html += '<div class="card" style="margin-bottom:24px;">';
+    html += '<h4 style="margin-bottom:16px;">住宿标准配置</h4>';
+    html += '<table class="data-table"><thead><tr>';
+    html += '<th>职级</th><th>一线城市</th><th>二线城市</th><th>其他城市</th>';
+    html += '</tr></thead><tbody>';
+
+    var levels = [
+        { key: 'employee', label: '员工' },
+        { key: 'manager', label: '经理' },
+        { key: 'director', label: '总监' },
+        { key: 'vp', label: 'VP' }
+    ];
+
+    for (var i = 0; i < levels.length; i++) {
+        var level = levels[i];
+        html += '<tr>';
+        html += '<td>' + level.label + '</td>';
+        html += '<td><input class="input" style="width:80px;text-align:center;" value="' + enterprise.policy.tier1[level.key] + '" data-tier="tier1" data-level="' + level.key + '" /></td>';
+        html += '<td><input class="input" style="width:80px;text-align:center;" value="' + enterprise.policy.tier2[level.key] + '" data-tier="tier2" data-level="' + level.key + '" /></td>';
+        html += '<td><input class="input" style="width:80px;text-align:center;" value="' + enterprise.policy.tier3[level.key] + '" data-tier="tier3" data-level="' + level.key + '" /></td>';
+        html += '</tr>';
+    }
+
+    html += '</tbody></table>';
+    html += '</div>';
+
+    // Card 2: Approval Flow
+    html += '<div class="card" style="margin-bottom:24px;">';
+    html += '<h4 style="margin-bottom:16px;">审批流配置</h4>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">审批人</label>';
+    html += '<input class="input" style="width:200px;" id="approver-input" value="' + enterprise.approver + '" />';
+    html += '</div>';
+    html += '</div>';
+
+    // Card 3: Savings Incentive
+    html += '<div class="card" style="margin-bottom:24px;">';
+    html += '<h4 style="margin-bottom:16px;">省钱激励</h4>';
+    html += '<div class="form-group">';
+    html += '<label class="form-label">节省分享比例</label>';
+    html += '<div style="display:flex;align-items:center;gap:12px;">';
+    html += '<input class="input" type="number" style="width:80px;text-align:center;" id="savings-share-input" value="' + enterprise.savingsSharePercent + '" min="0" max="100" />';
+    html += '<span style="font-size:14px;color:var(--text-secondary);">%</span>';
+    html += '</div>';
+    html += '<p style="margin-top:8px;font-size:13px;color:var(--text-muted);">员工预订低于差标时，节省金额的' + enterprise.savingsSharePercent + '%作为积分奖励</p>';
+    html += '</div>';
+    html += '</div>';
+
+    // Save button
+    html += '<button class="btn btn-primary" data-action="savePolicy">保存政策</button>';
+
+    html += '</div>';
+    html += '</div>';
+    return html;
+}
+
+// ===================== P10: Approval Center =====================
+
+function renderAdminApproval() {
+    if (!requireLogin('admin')) return '';
+
+    var pendingOrders = state.orders.filter(function(o) {
+        return o.status === 'pending_approval';
+    });
+    var historyOrders = state.orders.filter(function(o) {
+        return o.status === 'approved' || o.status === 'rejected' || o.status === 'confirmed';
+    });
+
+    var html = renderHeader();
+    html += '<div class="page-container">';
+    html += '<div class="page-content">';
+    html += '<h2 class="page-title" style="margin-bottom:20px;">审批中心</h2>';
+
+    // Tab bar
+    html += '<div class="tab-bar">';
+    html += '<div class="tab active" data-action="switchTab" data-tab="pending">待审批 (' + pendingOrders.length + ')</div>';
+    html += '<div class="tab" data-action="switchTab" data-tab="history">审批历史</div>';
+    html += '</div>';
+
+    // Pending tab
+    html += '<div class="tab-panel active" data-panel="pending">';
+    if (pendingOrders.length === 0) {
+        html += '<div style="text-align:center;padding:40px;color:var(--text-muted);">暂无待审批订单</div>';
+    } else {
+        for (var i = 0; i < pendingOrders.length; i++) {
+            var order = pendingOrders[i];
+            html += '<div class="card" style="margin-bottom:16px;">';
+            html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
+            html += '<div>';
+            html += '<h4 style="margin-bottom:8px;">' + order.guestName + ' - ' + order.hotelName + '</h4>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">房型：' + order.roomName + '</p>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">日期：' + order.checkin + ' 至 ' + order.checkout + '</p>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">金额：<span style="font-weight:600;color:var(--primary);">¥' + order.finalPrice + '</span></p>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);">合规：' + (order.isCompliant ? '<span style="color:var(--green);">合规</span>' : '<span style="color:var(--red);">超标</span>') + '</p>';
+            html += '</div>';
+            html += '<div style="display:flex;gap:8px;">';
+            html += '<button class="btn btn-sm" style="background:var(--green);color:#fff;border-color:var(--green);" data-action="approveOrder" data-order-id="' + order.id + '">批准</button>';
+            html += '<button class="btn btn-sm btn-danger" data-action="rejectOrder" data-order-id="' + order.id + '">驳回</button>';
+            html += '</div>';
+            html += '</div>';
+            html += '</div>';
+        }
+    }
+    html += '</div>';
+
+    // History tab
+    html += '<div class="tab-panel" data-panel="history">';
+    if (historyOrders.length === 0) {
+        html += '<div style="text-align:center;padding:40px;color:var(--text-muted);">暂无审批历史</div>';
+    } else {
+        for (var j = 0; j < historyOrders.length; j++) {
+            var hOrder = historyOrders[j];
+            html += '<div class="card" style="margin-bottom:16px;">';
+            html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
+            html += '<div>';
+            html += '<h4 style="margin-bottom:8px;">' + hOrder.guestName + ' - ' + hOrder.hotelName + '</h4>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">房型：' + hOrder.roomName + '</p>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">日期：' + hOrder.checkin + ' 至 ' + hOrder.checkout + '</p>';
+            html += '<p style="font-size:13px;color:var(--text-secondary);margin-bottom:4px;">金额：<span style="font-weight:600;color:var(--primary);">¥' + hOrder.finalPrice + '</span></p>';
+            html += '</div>';
+            html += '<div>' + renderStatusBadge(hOrder.status) + '</div>';
+            html += '</div>';
+            html += '</div>';
+        }
+    }
+    html += '</div>';
+
+    html += '</div>';
+    html += '</div>';
+    return html;
+}
+
+// ===================== P11: Travel Reports =====================
+
+function renderAdminReports() {
+    if (!requireLogin('admin')) return '';
+
+    var enterprise = getEnterprise(state.currentUser.enterpriseId);
+
+    var html = renderHeader();
+    html += '<div class="page-container">';
+    html += '<div class="page-content">';
+    html += '<h2 class="page-title" style="margin-bottom:20px;">差旅报表</h2>';
+
+    // Stat cards
+    html += renderStatCards([
+        { label: '累计节省', value: '¥48.2', unit: '万' },
+        { label: '平均节省率', value: '35', unit: '%' },
+        { label: '合规率', value: '92', unit: '%' },
+        { label: '月均预订', value: '86', unit: '笔' }
+    ]);
+
+    // Two-column layout
+    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">';
+
+    // Left: Monthly spending trend
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">月度支出趋势</h4>';
+    var revenueData = [];
+    var monthLabels = [];
+    var maxRev = 0;
+    for (var i = 0; i < MONTHLY_TRENDS.length; i++) {
+        var revVal = Math.round(MONTHLY_TRENDS[i].revenue / 1000);
+        revenueData.push(revVal);
+        monthLabels.push(MONTHLY_TRENDS[i].month);
+        if (revVal > maxRev) maxRev = revVal;
+    }
+    html += renderBarChart(revenueData, monthLabels, maxRev, 'var(--primary)');
+    html += '</div>';
+
+    // Right: Department spending comparison
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">部门支出对比</h4>';
+    var departments = enterprise.departments;
+    var avgPrice = 1800;
+    var maxDeptSpend = 0;
+    for (var d = 0; d < departments.length; d++) {
+        var deptSpend = departments[d].monthlyNights * avgPrice;
+        if (deptSpend > maxDeptSpend) maxDeptSpend = deptSpend;
+    }
+    for (var k = 0; k < departments.length; k++) {
+        var dept = departments[k];
+        var spend = dept.monthlyNights * avgPrice;
+        html += '<div style="margin-bottom:14px;">';
+        html += '<div style="display:flex;justify-content:space-between;margin-bottom:6px;">';
+        html += '<span style="font-size:13px;color:var(--text-primary);">' + dept.name + '</span>';
+        html += '<span style="font-size:12px;color:var(--text-secondary);">¥' + (spend / 10000).toFixed(1) + '万</span>';
+        html += '</div>';
+        html += renderProgressBar(spend, maxDeptSpend, 'var(--green)');
+        html += '</div>';
+    }
+    html += '</div>';
+
+    html += '</div>';
+
+    // Hot hotels ranking
+    html += '<div class="card" style="margin-bottom:24px;">';
+    html += '<h4 style="margin-bottom:16px;">热门酒店排名</h4>';
+    var hotelAgg = {};
+    for (var h = 0; h < state.orders.length; h++) {
+        var ord = state.orders[h];
+        if (!hotelAgg[ord.hotelName]) {
+            hotelAgg[ord.hotelName] = { name: ord.hotelName, count: 0, total: 0 };
+        }
+        hotelAgg[ord.hotelName].count += 1;
+        hotelAgg[ord.hotelName].total += ord.finalPrice;
+    }
+    var hotelList = [];
+    for (var key in hotelAgg) {
+        if (hotelAgg.hasOwnProperty(key)) {
+            hotelList.push(hotelAgg[key]);
+        }
+    }
+    hotelList.sort(function(a, b) { return b.count - a.count; });
+    var topHotels = hotelList.slice(0, 5);
+    var hotelHeaders = ['排名', '酒店名称', '预订次数', '总金额'];
+    var hotelRows = [];
+    for (var r = 0; r < topHotels.length; r++) {
+        hotelRows.push([
+            r + 1,
+            topHotels[r].name,
+            topHotels[r].count + '次',
+            '¥' + topHotels[r].total
+        ]);
+    }
+    html += renderTable(hotelHeaders, hotelRows);
+    html += '</div>';
+
+    // Savings details
+    html += '<div class="card">';
+    html += '<h4 style="margin-bottom:16px;">节省明细</h4>';
+    var savingsOrders = state.orders.filter(function(o) {
+        return o.savings && o.savings > 0;
+    });
+    var savingsHeaders = ['订单号', '酒店', '节省金额', '节省率'];
+    var savingsRows = [];
+    for (var s = 0; s < savingsOrders.length; s++) {
+        var sOrder = savingsOrders[s];
+        var savingsRate = Math.round((sOrder.savings / sOrder.originalPrice) * 100);
+        savingsRows.push([
+            sOrder.id,
+            sOrder.hotelName,
+            '¥' + sOrder.savings,
+            savingsRate + '%'
+        ]);
+    }
+    html += renderTable(savingsHeaders, savingsRows);
+    html += '</div>';
+
+    html += '</div>';
+    html += '</div>';
+    return html;
+}
+
+// ===================== Event Handlers =====================
+
+registerHandler('savePolicy', function(target, e) {
+    var enterprise = getEnterprise(state.currentUser.enterpriseId);
+    var inputs = document.querySelectorAll('input[data-tier][data-level]');
+    for (var i = 0; i < inputs.length; i++) {
+        var input = inputs[i];
+        var tier = input.getAttribute('data-tier');
+        var level = input.getAttribute('data-level');
+        var value = parseInt(input.value, 10);
+        if (!isNaN(value) && enterprise.policy[tier]) {
+            enterprise.policy[tier][level] = value;
+        }
+    }
+    var approverInput = document.getElementById('approver-input');
+    if (approverInput) {
+        enterprise.approver = approverInput.value;
+    }
+    var savingsInput = document.getElementById('savings-share-input');
+    if (savingsInput) {
+        var savingsVal = parseInt(savingsInput.value, 10);
+        if (!isNaN(savingsVal)) {
+            enterprise.savingsSharePercent = savingsVal;
+        }
+    }
+    showToast('差旅政策已更新');
+});
+
+registerHandler('approveOrder', function(target) {
+    var orderId = target.getAttribute('data-order-id');
+    for (var i = 0; i < state.orders.length; i++) {
+        if (state.orders[i].id === orderId) {
+            state.orders[i].status = 'confirmed';
+            break;
+        }
+    }
+    for (var j = 0; j < ORDERS.length; j++) {
+        if (ORDERS[j].id === orderId) {
+            ORDERS[j].status = 'confirmed';
+            break;
+        }
+    }
+    showToast('已批准');
+    navigate('/admin/approval');
+});
+
+registerHandler('rejectOrder', function(target) {
+    var orderId = target.getAttribute('data-order-id');
+    for (var i = 0; i < state.orders.length; i++) {
+        if (state.orders[i].id === orderId) {
+            state.orders[i].status = 'rejected';
+            break;
+        }
+    }
+    for (var j = 0; j < ORDERS.length; j++) {
+        if (ORDERS[j].id === orderId) {
+            ORDERS[j].status = 'rejected';
+            break;
+        }
+    }
+    showToast('已驳回');
+    navigate('/admin/approval');
+});
+
+// ===================== Route Registrations =====================
+
+registerRoute('/admin', renderAdminDashboard);
+registerRoute('/admin/policy', renderAdminPolicy);
+registerRoute('/admin/approval', renderAdminApproval);
+registerRoute('/admin/reports', renderAdminReports);
+
+
+        // ===================== HOTEL ADMIN PAGES =====================
+
+// ============================================================
+// P12-P15: Hotel Admin Pages for 聚栖 JuQi
+// ============================================================
+
+function formatMoney(n) {
+    if (n >= 10000) return '¥' + (n / 10000).toFixed(1) + '万';
+    return '¥' + n.toLocaleString();
+}
+
+// ============================================================
+// P12: Hotel Dashboard (route: /hotel-admin)
+// ============================================================
+function renderHotelDashboard() {
+    if (!requireLogin('hotel')) return '';
+
+    var hotel = getHotel(state.currentUser.hotelId);
+
+    var html = renderHeader();
+    html += '<div class="page-container"><div class="page-content">';
+
+    // Stat cards
+    html += renderStatCards([
+        { label: '本月商旅收入', value: '45.0', unit: '万', sub: '¥' },
+        { label: '间夜数', value: '256' },
+        { label: '合作企业', value: '28', unit: '家' },
+        { label: 'AI预警', value: '2', unit: '条' }
+    ]);
+
+    // Two-column layout
+    html += '<div style="display:flex;gap:20px;margin-top:20px;">';
+
+    // Left column (60%) - 今日订单
+    html += '<div style="flex:0 0 60%;">';
+    html += '<div class="card">';
+    html += '<div class="card-header"><h3>今日订单</h3></div>';
+    html += '<div class="card-body">';
+
+    var hotelOrders = [];
+    for (var i = 0; i < state.orders.length; i++) {
+        if (state.orders[i].hotelId === state.currentUser.hotelId) {
+            hotelOrders.push(state.orders[i]);
+        }
+    }
+
+    var orderHeaders = ['订单号', '客人', '房型', '入住日期', '状态'];
+    var orderRows = [];
+    for (var i = 0; i < hotelOrders.length; i++) {
+        var order = hotelOrders[i];
+        orderRows.push([
+            order.id,
+            order.guest || order.userName || '--',
+            order.roomType || order.roomName || '--',
+            order.checkIn || order.checkInDate || '--',
+            renderStatusBadge(order.status)
+        ]);
+    }
+
+    html += renderTable(orderHeaders, orderRows);
+    html += '</div></div></div>';
+
+    // Right column (40%) - 商旅收入趋势
+    html += '<div style="flex:0 0 38%;">';
+    html += '<div class="card">';
+    html += '<div class="card-header"><h3>商旅收入趋势</h3></div>';
+    html += '<div class="card-body">';
+
+    var revenueValues = [];
+    var monthLabels = [];
+    var maxRevenue = 0;
+    for (var i = 0; i < MONTHLY_TRENDS.length; i++) {
+        revenueValues.push(MONTHLY_TRENDS[i].revenue);
+        monthLabels.push(MONTHLY_TRENDS[i].month);
+        if (MONTHLY_TRENDS[i].revenue > maxRevenue) {
+            maxRevenue = MONTHLY_TRENDS[i].revenue;
+        }
+    }
+
+    html += renderBarChart(revenueValues, monthLabels, maxRevenue);
+    html += '</div></div></div>';
+
+    html += '</div>'; // end two-column
+
+    // AI预警通知
+    html += '<div class="card" style="margin-top:20px;">';
+    html += '<div class="card-header"><h3>AI预警通知</h3></div>';
+    html += '<div class="card-body">';
+
+    var alerts = COMPASS_DATA.churnAlerts;
+    for (var i = 0; i < alerts.length; i++) {
+        var alert = alerts[i];
+        html += '<div style="background:rgba(0,134,246,0.06);border-radius:8px;padding:16px;margin-bottom:12px;border-left:4px solid #0086f6;">';
+        html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">';
+        html += renderRiskBadge(alert.level);
+        html += '<strong>' + alert.enterprise + '</strong>';
+        html += '</div>';
+        html += '<div style="margin-bottom:6px;color:#666;">预警原因：' + alert.reason + '</div>';
+        html += '<div style="color:#0086f6;">AI建议：' + alert.suggestion + '</div>';
+        html += '</div>';
+    }
+
+    html += '</div></div>';
+    html += '</div></div>'; // close page-content + page-container
+
+    return html;
+}
+
+// ============================================================
+// P13: AI Revenue Compass (route: /hotel-admin/compass)
+// ============================================================
+function renderCompass() {
+    if (!requireLogin('hotel')) return '';
+
+    var html = renderHeader();
+    html += '<div class="page-container"><div class="page-content">';
+
+    // Page title
+    html += '<div style="margin-bottom:24px;">';
+    html += '<h1 style="font-size:24px;font-weight:700;margin-bottom:4px;">AI 商旅收益罗盘</h1>';
+    html += '<p style="color:#666;font-size:14px;">' + state.currentUser.hotel + '</p>';
+    html += '</div>';
+
+    // Tabs
+    html += '<div class="tabs" style="display:flex;gap:0;border-bottom:2px solid #eee;margin-bottom:20px;">';
+    var tabNames = ['企业产量', '协议价健康度', '流失预警', '钱包份额', '需求预测', '经营体检'];
+    var tabIds = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5', 'tab6'];
+    for (var i = 0; i < tabNames.length; i++) {
+        var activeStyle = i === 0 ? 'border-bottom:2px solid #0086f6;color:#0086f6;font-weight:600;' : 'color:#666;';
+        html += '<div class="tab-item' + (i === 0 ? ' active' : '') + '" style="padding:12px 16px;cursor:pointer;' + activeStyle + '" data-action="switchTab" data-tab="' + tabIds[i] + '">' + tabNames[i] + '</div>';
+    }
+    html += '</div>';
+
+    // Tab panels
+    // Tab 1 - 企业产量分析
+    html += '<div class="tab-panel active" id="panel-tab1">';
+    html += '<div class="card"><div class="card-header"><h3>企业产量分析</h3></div><div class="card-body">';
+
+    var prodHeaders = ['排名', '企业名称', '月间夜数', '月收入', '趋势', '等级'];
+    var prodRows = [];
+    var prodData = COMPASS_DATA.enterpriseProduction;
+    for (var i = 0; i < prodData.length; i++) {
+        var p = prodData[i];
+        var tierColors = { 'S': '#e74c3c', 'A': '#f39c12', 'B': '#3498db', 'C': '#95a5a6' };
+        var tierColor = tierColors[p.tier] || '#666';
+        var tierBadge = '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:' + tierColor + ';color:#fff;font-size:12px;font-weight:600;">' + p.tier + '</span>';
+        prodRows.push([
+            (i + 1),
+            p.name,
+            p.monthlyNights,
+            formatMoney(p.revenue),
+            renderTrend(p.trend),
+            tierBadge
+        ]);
+    }
+    html += renderTable(prodHeaders, prodRows);
+    html += '</div></div></div>';
+
+    // Tab 2 - 协议价健康度
+    html += '<div class="tab-panel" id="panel-tab2" style="display:none;">';
+    html += '<div class="card"><div class="card-header"><h3>协议价健康度</h3></div><div class="card-body">';
+
+    var priceData = COMPASS_DATA.priceHealth;
+    html += '<table style="width:100%;border-collapse:collapse;">';
+    html += '<thead><tr style="background:#f8f9fa;"><th style="padding:12px;text-align:left;">酒店名称</th><th style="padding:12px;text-align:left;">协议均价</th><th style="padding:12px;text-align:left;">市场均价</th><th style="padding:12px;text-align:left;">价格指数</th><th style="padding:12px;text-align:left;">健康状态</th></tr></thead>';
+    html += '<tbody>';
+    for (var i = 0; i < priceData.length; i++) {
+        var ph = priceData[i];
+        var borderColor = 'transparent';
+        var statusBadge = '';
+        if (ph.status === 'healthy') {
+            statusBadge = '<span style="display:inline-block;padding:2px 10px;border-radius:12px;background:#d4edda;color:#155724;font-size:12px;">健康</span>';
+        } else if (ph.status === 'warning') {
+            borderColor = '#f39c12';
+            statusBadge = '<span style="display:inline-block;padding:2px 10px;border-radius:12px;background:#fff3cd;color:#856404;font-size:12px;">注意</span>';
+        } else if (ph.status === 'danger') {
+            borderColor = '#e74c3c';
+            statusBadge = '<span style="display:inline-block;padding:2px 10px;border-radius:12px;background:#f8d7da;color:#721c24;font-size:12px;">风险</span>';
+        }
+        html += '<tr style="border-bottom:1px solid #eee;border-left:4px solid ' + borderColor + ';">';
+        html += '<td style="padding:12px;">' + ph.hotel + '</td>';
+        html += '<td style="padding:12px;">¥' + ph.avgRate + '</td>';
+        html += '<td style="padding:12px;">¥' + ph.marketRate + '</td>';
+        html += '<td style="padding:12px;">' + ph.index + '</td>';
+        html += '<td style="padding:12px;">' + statusBadge + '</td>';
+        html += '</tr>';
+    }
+    html += '</tbody></table>';
+    html += '</div></div></div>';
+
+    // Tab 3 - 流失预警
+    html += '<div class="tab-panel" id="panel-tab3" style="display:none;">';
+    html += '<div class="card"><div class="card-header"><h3>流失预警</h3></div><div class="card-body">';
+
+    var churnAlerts = COMPASS_DATA.churnAlerts;
+    for (var i = 0; i < churnAlerts.length; i++) {
+        var ca = churnAlerts[i];
+        html += '<div style="border:1px solid #eee;border-radius:8px;padding:16px;margin-bottom:16px;">';
+        html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">';
+        html += renderRiskBadge(ca.level);
+        html += '<h4 style="margin:0;font-size:16px;">' + ca.enterprise + '</h4>';
+        html += '</div>';
+        html += '<div style="margin-bottom:8px;color:#555;">预警原因：' + ca.reason + '</div>';
+        html += '<div style="background:rgba(0,134,246,0.06);padding:12px;border-radius:6px;margin-bottom:12px;color:#0086f6;">AI建议：' + ca.suggestion + '</div>';
+
+        // Mini trend bars
+        html += '<div style="display:flex;align-items:flex-end;gap:3px;height:40px;">';
+        if (ca.monthlyTrend) {
+            var trendMax = 0;
+            for (var j = 0; j < ca.monthlyTrend.length; j++) {
+                if (ca.monthlyTrend[j] > trendMax) trendMax = ca.monthlyTrend[j];
+            }
+            for (var j = 0; j < ca.monthlyTrend.length; j++) {
+                var barHeight = trendMax > 0 ? Math.round((ca.monthlyTrend[j] / trendMax) * 36) : 0;
+                html += '<div style="width:12px;height:' + barHeight + 'px;background:#0086f6;border-radius:2px;opacity:0.7;"></div>';
+            }
+        }
+        html += '</div>';
+        html += '</div>';
+    }
+    html += '</div></div></div>';
+
+    // Tab 4 - 钱包份额
+    html += '<div class="tab-panel" id="panel-tab4" style="display:none;">';
+    html += '<div class="card"><div class="card-header"><h3>钱包份额</h3></div><div class="card-body">';
+
+    var walletData = COMPASS_DATA.walletShare;
+    for (var i = 0; i < walletData.length; i++) {
+        var ws = walletData[i];
+        var potential = ws.totalBudget - ws.captured;
+        html += '<div style="border:1px solid #eee;border-radius:8px;padding:16px;margin-bottom:16px;">';
+        html += '<h4 style="margin:0 0 8px 0;">' + ws.enterprise + '</h4>';
+        html += '<div style="color:#666;margin-bottom:10px;">总预算: ¥' + ws.totalBudget.toLocaleString() + ' | 已获取: ¥' + ws.captured.toLocaleString() + '</div>';
+        html += renderProgressBar(ws.share * 100, 100, '#0086f6');
+        html += '<div style="color:#f39c12;font-size:13px;margin-top:8px;">可争取金额: ¥' + potential.toLocaleString() + '</div>';
+        html += '</div>';
+    }
+    html += '</div></div></div>';
+
+    // Tab 5 - 商旅需求预测
+    html += '<div class="tab-panel" id="panel-tab5" style="display:none;">';
+    html += '<div class="card"><div class="card-header"><h3>商旅需求预测</h3></div><div class="card-body">';
+
+    var forecasts = COMPASS_DATA.demandForecast;
+    for (var i = 0; i < forecasts.length; i++) {
+        var fc = forecasts[i];
+        var growthVal = parseFloat(fc.growth);
+        var growthColor = growthVal >= 0 ? '#27ae60' : '#e74c3c';
+        var growthBadge = '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:' + growthColor + ';color:#fff;font-size:12px;">' + fc.growth + '</span>';
+
+        html += '<div style="border:1px solid #eee;border-radius:8px;padding:16px;margin-bottom:16px;">';
+        html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">';
+        html += '<h4 style="margin:0;">' + fc.period + '</h4>';
+        html += growthBadge;
+        html += '</div>';
+
+        html += '<div style="margin-bottom:8px;"><strong>驱动因素：</strong></div>';
+        html += '<ul style="margin:0 0 12px 0;padding-left:20px;">';
+        for (var j = 0; j < fc.drivers.length; j++) {
+            html += '<li style="margin-bottom:4px;color:#555;">' + fc.drivers[j] + '</li>';
+        }
+        html += '</ul>';
+
+        html += '<div style="background:rgba(0,134,246,0.06);padding:12px;border-radius:6px;color:#0086f6;">AI建议：' + fc.suggestion + '</div>';
+        html += '</div>';
+    }
+    html += '</div></div></div>';
+
+    // Tab 6 - 经营体检
+    html += '<div class="tab-panel" id="panel-tab6" style="display:none;">';
+    html += '<div class="card"><div class="card-header"><h3>经营体检</h3></div><div class="card-body">';
+
+    var hs = COMPASS_DATA.healthScore;
+    var scoreColor = '#e74c3c';
+    if (hs.overall >= 80) {
+        scoreColor = '#27ae60';
+    } else if (hs.overall >= 60) {
+        scoreColor = '#f39c12';
+    }
+
+    // Overall score circle
+    html += '<div style="text-align:center;margin-bottom:24px;">';
+    html += '<div style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;border:6px solid ' + scoreColor + ';margin-bottom:12px;">';
+    html += '<span style="font-size:36px;font-weight:700;color:' + scoreColor + ';">' + hs.overall + '</span>';
+    html += '</div>';
+    html += '<div style="color:#666;font-size:14px;">综合评分 / 100</div>';
+    html += '</div>';
+
+    // Dimension scores
+    html += '<div style="margin-bottom:24px;">';
+    for (var i = 0; i < hs.dimensions.length; i++) {
+        var dim = hs.dimensions[i];
+        html += '<div style="margin-bottom:12px;">';
+        html += '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">';
+        html += '<span>' + dim.name + '</span>';
+        html += '<span style="font-weight:600;">' + dim.score + '</span>';
+        html += '</div>';
+        html += renderProgressBar(dim.score, 100);
+        html += '</div>';
+    }
+    html += '</div>';
+
+    // City ranking
+    html += '<div style="text-align:center;padding:16px;background:#f8f9fa;border-radius:8px;">';
+    html += '<div style="font-size:18px;font-weight:600;color:#333;">同城排名 <span style="color:#0086f6;font-size:24px;">第' + hs.cityRank + '名</span> / 共' + hs.cityTotal + '家</div>';
+    html += '</div>';
+
+    html += '</div></div></div>';
+    html += '</div></div>'; // close page-content + page-container
+
+    return html;
+}
+
+// ============================================================
+// P14: Room & Pricing Management (route: /hotel-admin/rooms)
+// ============================================================
+function renderHotelRooms() {
+    if (!requireLogin('hotel')) return '';
+
+    var hotel = getHotel(state.currentUser.hotelId);
+
+    var html = renderHeader();
+    html += '<div class="page-container"><div class="page-content">';
+
+    // Page title
+    html += '<div style="margin-bottom:24px;">';
+    html += '<h1 style="font-size:24px;font-weight:700;margin-bottom:4px;">房型与定价管理</h1>';
+    html += '<p style="color:#666;font-size:14px;">' + hotel.name + '</p>';
+    html += '</div>';
+
+    // Card 1: 房型列表
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div class="card-header"><h3>房型列表</h3></div>';
+    html += '<div class="card-body">';
+
+    var roomHeaders = ['房型名称', '面积', '床型', '门市价', '底价', 'AI建议价', '操作'];
+    var roomRows = [];
+    var goldEnterprise = { monthlyNights: 50 };
+    for (var i = 0; i < hotel.rooms.length; i++) {
+        var room = hotel.rooms[i];
+        var aiPrice = calculateAIPrice(room.originalPrice, room.basePrice, goldEnterprise);
+        roomRows.push([
+            room.name,
+            room.size + '㎡',
+            room.bedType,
+            '¥' + room.originalPrice.toLocaleString(),
+            '¥' + room.basePrice.toLocaleString(),
+            '¥' + aiPrice.toLocaleString(),
+            '<button class="btn btn-sm" data-action="editRoom" data-room-id="' + room.id + '">编辑</button>'
+        ]);
+    }
+    html += renderTable(roomHeaders, roomRows);
+    html += '</div></div>';
+
+    // Card 2: AI动态定价规则
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div class="card-header"><h3>AI动态定价规则</h3></div>';
+    html += '<div class="card-body">';
+
+    var tierHeaders = ['等级', '最低间夜', '折扣率', '¥1000基准价预览'];
+    var tierRows = [];
+    for (var i = 0; i < LOYALTY_TIERS.length; i++) {
+        var tier = LOYALTY_TIERS[i];
+        var previewPrice = Math.round(1000 * tier.discount);
+        var tierBadge = '<span style="display:inline-block;padding:2px 10px;border-radius:12px;background:' + tier.color + ';color:#fff;font-size:12px;">' + tier.name + '</span>';
+        tierRows.push([
+            tierBadge,
+            tier.minNights + '晚',
+            (tier.discount * 100).toFixed(0) + '%',
+            '¥' + previewPrice
+        ]);
+    }
+    html += renderTable(tierHeaders, tierRows);
+    html += '</div></div>';
+
+    // Card 3: 尾房闪购规则
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div class="card-header"><h3>尾房闪购规则</h3></div>';
+    html += '<div class="card-body">';
+
+    html += '<div style="display:grid;gap:16px;max-width:500px;">';
+
+    html += '<div style="display:flex;align-items:center;gap:12px;">';
+    html += '<label style="min-width:100px;font-weight:500;">触发阈值:</label>';
+    html += '<div style="display:flex;align-items:center;gap:4px;">';
+    html += '<input type="number" id="flash-threshold" value="60" style="width:80px;padding:8px;border:1px solid #ddd;border-radius:4px;" />';
+    html += '<span>%</span>';
+    html += '</div>';
+    html += '<span style="color:#999;font-size:12px;">入住率低于此值时自动释放</span>';
+    html += '</div>';
+
+    html += '<div style="display:flex;align-items:center;gap:12px;">';
+    html += '<label style="min-width:100px;font-weight:500;">释放房间数:</label>';
+    html += '<input type="number" id="flash-rooms" value="5" style="width:80px;padding:8px;border:1px solid #ddd;border-radius:4px;" />';
+    html += '</div>';
+
+    html += '<div style="display:flex;align-items:center;gap:12px;">';
+    html += '<label style="min-width:100px;font-weight:500;">闪购折扣:</label>';
+    html += '<div style="display:flex;align-items:center;gap:4px;">';
+    html += '<input type="number" id="flash-discount" value="80" style="width:80px;padding:8px;border:1px solid #ddd;border-radius:4px;" />';
+    html += '<span>%</span>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div style="display:flex;align-items:center;gap:12px;">';
+    html += '<label style="min-width:100px;font-weight:500;">启用状态:</label>';
+    html += '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;">';
+    html += '<input type="checkbox" id="flash-enabled" checked style="width:18px;height:18px;" />';
+    html += '<span>已启用</span>';
+    html += '</label>';
+    html += '</div>';
+
+    html += '<div style="margin-top:8px;">';
+    html += '<button class="btn btn-primary" data-action="saveFlashRules">保存规则</button>';
+    html += '</div>';
+
+    html += '</div>';
+    html += '</div></div>';
+    html += '</div></div>'; // close page-content + page-container
+
+    return html;
+}
+
+// ============================================================
+// P15: Enterprise Client Management (route: /hotel-admin/clients)
+// ============================================================
+function renderHotelClients() {
+    if (!requireLogin('hotel')) return '';
+
+    var html = renderHeader();
+    html += '<div class="page-container"><div class="page-content">';
+
+    // Page title
+    html += '<div style="margin-bottom:24px;">';
+    html += '<h1 style="font-size:24px;font-weight:700;margin-bottom:4px;">企业客户管理</h1>';
+    html += '</div>';
+
+    // Card 1: 合作企业
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div class="card-header"><h3>合作企业</h3></div>';
+    html += '<div class="card-body">';
+
+    html += '<table style="width:100%;border-collapse:collapse;">';
+    html += '<thead><tr style="background:#f8f9fa;">';
+    html += '<th style="padding:12px;text-align:left;">企业名称</th>';
+    html += '<th style="padding:12px;text-align:left;">行业</th>';
+    html += '<th style="padding:12px;text-align:left;">规模</th>';
+    html += '<th style="padding:12px;text-align:left;">月间夜</th>';
+    html += '<th style="padding:12px;text-align:left;">趋势</th>';
+    html += '<th style="padding:12px;text-align:left;">折扣等级</th>';
+    html += '<th style="padding:12px;text-align:left;">操作</th>';
+    html += '</tr></thead><tbody>';
+
+    for (var i = 0; i < ENTERPRISES.length; i++) {
+        var ent = ENTERPRISES[i];
+        var loyaltyTier = getLoyaltyTier(ent.monthlyNights);
+        var tierBadge = '<span style="display:inline-block;padding:2px 10px;border-radius:12px;background:' + loyaltyTier.color + ';color:#fff;font-size:12px;">' + loyaltyTier.name + '</span>';
+
+        html += '<tr style="border-bottom:1px solid #eee;">';
+        html += '<td style="padding:12px;font-weight:500;">' + ent.name + '</td>';
+        html += '<td style="padding:12px;">' + ent.industry + '</td>';
+        html += '<td style="padding:12px;">' + (ent.scale || '大型') + '</td>';
+        html += '<td style="padding:12px;">' + ent.monthlyNights + '</td>';
+        html += '<td style="padding:12px;">' + renderTrend(ent.trend || '+12%') + '</td>';
+        html += '<td style="padding:12px;">' + tierBadge + '</td>';
+        html += '<td style="padding:12px;"><button class="btn btn-sm" data-action="toggleClientDetail" data-enterprise-id="' + ent.id + '">详情</button></td>';
+        html += '</tr>';
+
+        // Collapsible detail panel
+        html += '<tr id="client-detail-' + ent.id + '" style="display:none;">';
+        html += '<td colspan="7" style="padding:16px;background:#f8f9fa;">';
+        html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">';
+
+        // Enterprise profile
+        html += '<div>';
+        html += '<h4 style="margin:0 0 8px 0;">企业概况</h4>';
+        html += '<div style="margin-bottom:4px;">行业: ' + ent.industry + '</div>';
+        html += '<div style="margin-bottom:4px;">规模: ' + (ent.scale || '大型企业') + '</div>';
+        html += '<div style="margin-bottom:4px;">月间夜数: ' + ent.monthlyNights + '晚</div>';
+        html += '<div style="margin-bottom:4px;">趋势: ' + renderTrend(ent.trend || '+12%') + '</div>';
+        html += '</div>';
+
+        // Department breakdown
+        html += '<div>';
+        html += '<h4 style="margin:0 0 8px 0;">部门用量分布</h4>';
+        var depts = [
+            { name: '技术部', value: 40 },
+            { name: '销售部', value: 30 },
+            { name: '管理层', value: 20 },
+            { name: '其他', value: 10 }
+        ];
+        for (var d = 0; d < depts.length; d++) {
+            html += '<div style="margin-bottom:6px;">';
+            html += '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;"><span>' + depts[d].name + '</span><span>' + depts[d].value + '%</span></div>';
+            html += '<div style="background:#eee;border-radius:4px;height:8px;"><div style="background:#0086f6;border-radius:4px;height:100%;width:' + depts[d].value + '%;"></div></div>';
+            html += '</div>';
+        }
+        html += '</div>';
+
+        // Current pricing
+        html += '<div>';
+        html += '<h4 style="margin:0 0 8px 0;">当前定价</h4>';
+        html += '<div style="margin-bottom:4px;">等级: ' + loyaltyTier.name + '</div>';
+        html += '<div style="margin-bottom:4px;">折扣率: ' + (loyaltyTier.discount * 100).toFixed(0) + '%</div>';
+        html += '<div style="margin-bottom:4px;">¥1000房型参考价: ¥' + Math.round(1000 * loyaltyTier.discount) + '</div>';
+        html += '</div>';
+
+        // Monthly trend
+        html += '<div>';
+        html += '<h4 style="margin:0 0 8px 0;">月度趋势</h4>';
+        html += '<div style="display:flex;align-items:flex-end;gap:4px;height:50px;">';
+        for (var m = 0; m < MONTHLY_TRENDS.length; m++) {
+            var tMax = 0;
+            for (var tm = 0; tm < MONTHLY_TRENDS.length; tm++) {
+                if (MONTHLY_TRENDS[tm].nights > tMax) tMax = MONTHLY_TRENDS[tm].nights;
+            }
+            var bh = tMax > 0 ? Math.round((MONTHLY_TRENDS[m].nights / tMax) * 44) : 0;
+            html += '<div style="flex:1;height:' + bh + 'px;background:#0086f6;border-radius:2px;opacity:0.7;" title="' + MONTHLY_TRENDS[m].month + ': ' + MONTHLY_TRENDS[m].nights + '晚"></div>';
+        }
+        html += '</div>';
+        html += '<div style="display:flex;justify-content:space-between;font-size:10px;color:#999;margin-top:4px;">';
+        html += '<span>' + MONTHLY_TRENDS[0].month + '</span>';
+        html += '<span>' + MONTHLY_TRENDS[MONTHLY_TRENDS.length - 1].month + '</span>';
+        html += '</div>';
+        html += '</div>';
+
+        html += '</div>';
+        html += '</td></tr>';
+    }
+
+    html += '</tbody></table>';
+    html += '</div></div>';
+
+    // Card 2: AI推荐合作
+    html += '<div class="card" style="margin-bottom:20px;">';
+    html += '<div class="card-header"><h3>AI推荐合作</h3></div>';
+    html += '<div class="card-body">';
+
+    var recommendations = [
+        { name: '阿里巴巴', score: 92, industry: '互联网/电商', nights: 65 },
+        { name: '美团', score: 87, industry: '本地生活', nights: 45 },
+        { name: '大疆创新', score: 83, industry: '科技/硬件', nights: 30 }
+    ];
+
+    for (var i = 0; i < recommendations.length; i++) {
+        var rec = recommendations[i];
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid #eee;border-radius:8px;margin-bottom:12px;">';
+        html += '<div>';
+        html += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">';
+        html += '<strong style="font-size:16px;">' + rec.name + '</strong>';
+        html += '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#27ae60;color:#fff;font-size:12px;">匹配度 ' + rec.score + '%</span>';
+        html += '</div>';
+        html += '<div style="color:#666;font-size:13px;">行业: ' + rec.industry + ' | 预估月间夜: ' + rec.nights + '晚</div>';
+        html += '</div>';
+        html += '<button class="btn btn-primary btn-sm" data-action="sendInvite" data-name="' + rec.name + '">发送合作邀请</button>';
+        html += '</div>';
+    }
+
+    html += '</div></div>';
+    html += '</div></div>'; // close page-content + page-container
+
+    return html;
+}
+
+// ============================================================
+// Handler registrations
+// ============================================================
+registerHandler('toggleClientDetail', function(target) {
+    var id = target.getAttribute('data-enterprise-id');
+    var panel = document.getElementById('client-detail-' + id);
+    if (panel) {
+        if (panel.style.display === 'none' || panel.style.display === '') {
+            panel.style.display = 'table-row';
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+});
+
+registerHandler('saveFlashRules', function() {
+    showToast('闪购规则已更新');
+});
+
+registerHandler('sendInvite', function(target) {
+    var name = target.getAttribute('data-name') || '该企业';
+    showToast('合作邀请已发送至 ' + name);
+});
+
+// switchTab is handled by the unified handler in the main file
+
+registerHandler('editRoom', function(target) {
+    showToast('正在编辑房型: ' + target.getAttribute('data-room-id'));
+});
+
+// ============================================================
+// Route registrations
+// ============================================================
+registerRoute('/hotel-admin', renderHotelDashboard);
+registerRoute('/hotel-admin/compass', renderCompass);
+registerRoute('/hotel-admin/rooms', renderHotelRooms);
+registerRoute('/hotel-admin/clients', renderHotelClients);
+
+
+    </script>
+</body>
+</html>
